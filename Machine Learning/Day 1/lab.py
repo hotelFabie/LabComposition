@@ -89,7 +89,7 @@ plt.show()
 #8
 from sklearn.linear_model import LinearRegression
 
-X = pd.DataFrame(apartments['area_m2'])
+X = apartments[['area_m2']]
 y = apartments['price_kr']
 
 model = LinearRegression()
@@ -129,4 +129,17 @@ print(f'Growth between predictions for 70m^2 and 120m^2: {coef_growth_2} * coef'
 #The precision should indicate that, yes, the difference matches with the coefficient.
 
 #11
+X = apartments[['area_m2', 'distance_center_km']]
+y = apartments['price_kr']
 
+model_task_11 = LinearRegression()
+model_task_11.fit(X, y)
+
+X_new_1 = pd.DataFrame({'area_m2' : [70], 'distance_center_km' : [1]})
+X_new_2 = pd.DataFrame({'area_m2' : [70], 'distance_center_km' : [8]})
+
+prediction_1 = model_task_11.predict(X_new_1)
+prediction_2 = model_task_11.predict(X_new_2)
+
+print(f'Price at 1 km distance from center: {prediction_1[0]}, and at 8 km distance: {prediction_2[0]}') #3 503 000 and #2 714 000
+print(f'Price difference: {(prediction_1[0] - prediction_2[0]).round(1)}') #~789 000 kr cheaper 8 km away from the center, compared to 1 km away from the center.
