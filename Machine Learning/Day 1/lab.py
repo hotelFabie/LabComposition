@@ -6,6 +6,10 @@ import matplotlib as plt
 DATA = Path(__file__).parent
 apartments = pd.read_csv(DATA / "apartments.csv")
 
+#Non-provided header. Added to suppress the default scientific notation of float numbers. 
+#https://stackoverflow.com/questions/21137150/format-suppress-scientific-notation-from-pandas-aggregation-results
+pd.options.display.float_format = '{:.2f}'.format
+
 #1
 #- Install libraries in the terminal: skikitlearn, pandas, matplotlib [DONE]
 #- File name is lab.py. [DONE] 
@@ -19,16 +23,17 @@ print(apartments.head(5)) #Gottsunda 1973, Sävja 1970, Gottsunda 1947, Luthagen
 print(apartments.shape) #400, 9
 
 #3
-#Suppressing scientific notation (e +/- n) with the given formatting in the lambda.
-#https://stackoverflow.com/questions/40347689/dataframe-describe-suppress-scientific-notation
-print(apartments.describe().apply(lambda x: x.apply('{0:.2f}'.format)))
+print(apartments.describe())
 
 #Cheapest: 450.000
 #Most expensive: 5.460.000
 #Average: 3.061.000
 
 #4
+print(apartments.groupby('district')['price_kr'].mean().sort_values(ascending=False))
 
+#Highest average price: Centrum, about 3 410 000 kr
+#Lowest average price: Sävja, about 2 719 000 kr
 
 #5
 
