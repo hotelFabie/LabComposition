@@ -89,11 +89,11 @@ plt.show()
 #8
 from sklearn.linear_model import LinearRegression
 
-X = apartments['area_m2']
+X = pd.DataFrame(apartments['area_m2'])
 y = apartments['price_kr']
 
 model = LinearRegression()
-model.fit(pd.DataFrame(X), y)
+model.fit(X, y)
 
 print(f'Coefficient: {model.coef_}') #~38172
 print(f'Intercept: {model.intercept_}') #~494 000
@@ -103,7 +103,15 @@ print(f'Intercept: {model.intercept_}') #~494 000
 #to the intercept to get a complete price value. So, it is an increase of about 38172 kr / m^2.
 
 #9
-#model.predict(X_new) <- 70
+#I had this first, and it passed, but it warned about feature names not being included.
+# import numpy as np
+# X_new = np.array([[70]])
+
+#Since we could use a DataFrame for the previous X variable, and DataFrame showing that a dictionary could be passed, this seemed
+#to do the trick.
+X_new = pd.DataFrame({'area_m2' : [70]})
+
+print(model.predict(X_new)) #~3 166 355
 
 #10
 
