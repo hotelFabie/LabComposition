@@ -61,14 +61,15 @@ print(apartments.groupby('district')['price_kr'].mean().sort_values(ascending=Fa
 #c) Find groups of similar customers w.o. any labels: 
 # Unsupervised (No labels = Not having a cheat sheet answer at disposal).
 
-#d)
-# 
+#d) Guess how many minutes a delivery will take:
+# Supervised (Has earlier entries as an answer key). Regression (Looking for a number).
 
-#e)
-#
+#e) Decide if a photo shows a cat or a dog:
+# Supervised (Has been trained on data giving indicators for traits or patterns that cats and dogs have). 
+# Classification (Group into one of two possible options). 
 
-#f)
-#
+#f) Find unusual bank transactions without knowing which ones are fraud:
+# Unsupervised (Not knowing what is correct or not; finds patterns by itself).
 
 #7
 
