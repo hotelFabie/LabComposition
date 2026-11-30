@@ -85,10 +85,24 @@ plt.show()
 #Not a 100% linear spread. A bit more spread out by the smaller and bigger values.
 
 #8
+#My first model.
+#Goal: Train a LinearRegression with only area_m2 as the feature.
+#Then: print model.coef_ and model.intercept_.
+#Finally answer: What does the coefficient mean in kronor.
 
+from sklearn.linear_model import LinearRegression
+
+X = apartments['area_m2']
+y = apartments['price_kr']
+
+model = LinearRegression()
+model.fit(X, y)
+
+print(f'Coefficient: {model.coef_}')
+print(f'Intercept: {model.intercept_}')
 
 #9
-
+#model.predict(X_new) <- 70
 
 #10
 
