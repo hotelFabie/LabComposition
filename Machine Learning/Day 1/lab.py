@@ -14,9 +14,9 @@ import sklearn
 print(sklearn.__version__) #1.9.1
 print(pd.__version__) #3.0.5
 
-
 #2
-
+print(apartments.head(5)) #Gottsunda 1973, Sävja 1970, Gottsunda 1947, Luthagen 1996, Luthagen 1963
+print(apartments.shape) #400, 9
 
 #3
 
