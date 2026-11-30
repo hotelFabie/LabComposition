@@ -49,7 +49,26 @@ print(apartments.groupby('district')['price_kr'].mean().sort_values(ascending=Fa
 #Again, the price is the price, it is a number and not a category/classification.
 
 #6
+#Determine if each case is supervised or unsupervised.
+#Determine if it is regression or classification if it is supervised.
 
+#a) Tomorrow's temperature: 
+# Supervised (Trained on earlier data to predict). Regression (It is a number).
+
+#b) Sort emails into spam / not spam: 
+# Supervised (Based off of earlier mails). Classification (Insert into a spam category).
+
+#c) Find groups of similar customers w.o. any labels: 
+# Unsupervised (No labels = Not having a cheat sheet answer at disposal).
+
+#d)
+# 
+
+#e)
+#
+
+#f)
+#
 
 #7
 
