@@ -1,7 +1,7 @@
 #Header stuffs
 from pathlib import Path
 import pandas as pd
-import matplotlib as plt
+import matplotlib.pyplot as plt
 
 DATA = Path(__file__).parent
 apartments = pd.read_csv(DATA / "apartments.csv")
@@ -72,7 +72,17 @@ print(apartments.groupby('district')['price_kr'].mean().sort_values(ascending=Fa
 # Unsupervised (Not knowing what is correct or not; finds patterns by itself).
 
 #7
+x = apartments['area_m2']
+y = apartments['price_kr']
+plt.scatter(x, y)
 
+plt.xlabel('area per square meter')
+plt.ylabel('price (in swedish crowns / kr)')
+
+plt.show()
+#I see a somewhat linear lump/cloud going from the bottom left and towards the top right.
+#The trend shows that generally, the price is higher the bigger the area.
+#Not a 100% linear spread. A bit more spread out by the smaller and bigger values.
 
 #8
 
