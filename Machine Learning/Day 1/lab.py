@@ -19,7 +19,13 @@ print(apartments.head(5)) #Gottsunda 1973, Sävja 1970, Gottsunda 1947, Luthagen
 print(apartments.shape) #400, 9
 
 #3
+#Suppressing scientific notation (e +/- n) with the given formatting in the lambda.
+#https://stackoverflow.com/questions/40347689/dataframe-describe-suppress-scientific-notation
+print(apartments.describe().apply(lambda x: x.apply('{0:.2f}'.format)))
 
+#Cheapest: 450.000
+#Most expensive: 5.460.000
+#Average: 3.061.000
 
 #4
 
