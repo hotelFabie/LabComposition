@@ -111,10 +111,22 @@ print(f'Intercept: {model.intercept_}') #~494 000
 #to do the trick.
 X_new = pd.DataFrame({'area_m2' : [70]})
 
-print(model.predict(X_new)) #~3 166 355
+print(f'Task 9 prediction: {model.predict(X_new).round(1)}') #~3 166 355
 
 #10
+#Predict the price of three apaartments in one call.
+X_task_10 = pd.DataFrame({'area_m2' : [30, 70, 120]})
 
+predictions = model.predict(X_task_10)
+
+print(f'Task 10 prediction: {predictions}')
+#~1 639 000, ~3 166 000, ~5 075 000
+
+coef_growth_1 = (predictions[1] - predictions[0]) / model.coef_
+coef_growth_2 = (predictions[2] - predictions[1]) / model.coef_
+print(f'Growth between predictions for 30m^2 and 70m^2: {coef_growth_1} * coef') #Exactly 40 
+print(f'Growth between predictions for 70m^2 and 120m^2: {coef_growth_2} * coef') #Exactly 50
+#The precision should indicate that, yes, the difference matches with the coefficient.
 
 #11
 
