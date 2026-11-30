@@ -72,6 +72,7 @@ print(apartments.groupby('district')['price_kr'].mean().sort_values(ascending=Fa
 # Unsupervised (Not knowing what is correct or not; finds patterns by itself).
 
 #7
+'''
 x = apartments['area_m2']
 y = apartments['price_kr']
 plt.scatter(x, y)
@@ -83,23 +84,23 @@ plt.show()
 #I see a somewhat linear lump/cloud going from the bottom left and towards the top right.
 #The trend shows that generally, the price is higher the bigger the area.
 #Not a 100% linear spread. A bit more spread out by the smaller and bigger values.
+'''
 
 #8
-#My first model.
-#Goal: Train a LinearRegression with only area_m2 as the feature.
-#Then: print model.coef_ and model.intercept_.
-#Finally answer: What does the coefficient mean in kronor.
-
 from sklearn.linear_model import LinearRegression
 
 X = apartments['area_m2']
 y = apartments['price_kr']
 
 model = LinearRegression()
-model.fit(X, y)
+model.fit(pd.DataFrame(X), y)
 
-print(f'Coefficient: {model.coef_}')
-print(f'Intercept: {model.intercept_}')
+print(f'Coefficient: {model.coef_}') #~38172
+print(f'Intercept: {model.intercept_}') #~494 000
+
+#The coefficient means how many Swedish crowns (kr) are added per square meter (area_m2).
+#Since the value we use as base is the intercept (494 000), the coefficient times amount of square meter is what is added
+#to the intercept to get a complete price value. So, it is an increase of about 38172 kr / m^2.
 
 #9
 #model.predict(X_new) <- 70
