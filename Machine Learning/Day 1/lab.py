@@ -36,7 +36,17 @@ print(apartments.groupby('district')['price_kr'].mean().sort_values(ascending=Fa
 #Lowest average price: Sävja, about 2 719 000 kr
 
 #5
+#The label is the 'price_kr'. A label is what we want to predict, and the first sentence in the question says
+#that this is what we want to predict.
 
+#Three columns that could be used as features: 
+#1. 'area_m2' : In a real life scenario, usually the area is of interest because it says how much space you get based for the given price.
+#2. 'balcony' : A potential balcony can cause the price to increase; considerably a factor that increases quality of life.
+#3. 'distance_center_km' : The closer you are to everything, the higher the price often is. 
+
+#price_kr is a regression. We know the price is a price, there is no questioning about it. 
+#We are not looking for a case where something can or can't be something in order to classify it.
+#Again, the price is the price, it is a number and not a category/classification.
 
 #6
 
