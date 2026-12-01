@@ -52,7 +52,8 @@ log_reg.fit(X_train, y_train)
 print(round(log_reg.score(X_test, y_test), 3)) #0.86
 
 #8
-
+print(log_reg.predict_proba(X_test[:5]).round(3)) #One inner bracket parenthesis shows the probabilities of [staying, leaving/churning]
+print(log_reg.predict(X_test[:5]).round(3)) #The apparent threshold is > 0.5, and none of the predictions show a 1, so none of them indicate at any churning.
 
 #9
 
