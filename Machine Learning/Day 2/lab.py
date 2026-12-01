@@ -13,7 +13,8 @@ X = pd.get_dummies(apartments.drop(columns='price_kr'), dtype=int)
 print(list(X.columns)) #The 'district' column is now indeed split into 5 columns, with the pattern of "district_Name"
 
 #2
-
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+print(f'Length of training data: {len(X_train)}, and of test data: {len(X_test)}') 
 
 #3
 
