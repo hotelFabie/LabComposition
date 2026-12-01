@@ -89,7 +89,9 @@ churn['grouping'] = kmeans_prediction
 
 print(churn.groupby('grouping')[['orders_last_year', 'avg_order_value', 'churned']].mean().round(3))
 print(churn['grouping'].value_counts()) #527, 291 and 181 customers.
-#Describe it with words as well.
+#Group 0: Fewer orders, most churned.
+#Group 1: Many orders, fewest churned.
+#Group 2: Pricy orders.
 
 
 #12
