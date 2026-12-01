@@ -93,6 +93,13 @@ print(churn['grouping'].value_counts()) #527, 291 and 181 customers.
 #Group 1: Many orders, fewest churned.
 #Group 2: Pricy orders.
 
-
 #12
-
+from sklearn.neighbors import KNeighborsClassifier
+for k in [1, 5, 15]:
+    knn = KNeighborsClassifier(n_neighbors=k)
+    knn.fit(X_train, y_train)
+    print(f'For {k} amount of neighbors, the score is: {knn.score(X_test, y_test)}')
+#1 neighbors: 0.745
+#5 neighbors: 0.83
+#15 neighbors: 0.83
+#In this case, k is best on both 5 and 15 (as they have the same value).
