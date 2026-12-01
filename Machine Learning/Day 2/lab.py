@@ -74,6 +74,22 @@ print(export_text(tree, feature_names=list(X.columns)))
 #(Emphasis on 'feel') 
 
 #11
+#https://stackoverflow.com/questions/40758562/can-anyone-explain-me-standardscaler
+
+from sklearn.cluster import KMeans
+from sklearn.preprocessing import StandardScaler
+
+columns = churn[['orders_last_year', 'avg_order_value']]
+scaler = StandardScaler()
+scaled = scaler.fit_transform(columns)
+
+kmeans = KMeans(n_clusters=3, n_init=10, random_state=42)
+kmeans_prediction = kmeans.fit_predict(scaled)
+churn['grouping'] = kmeans_prediction
+
+print(churn.groupby('grouping')[['orders_last_year', 'avg_order_value', 'churned']].mean().round(3))
+print(churn['grouping'].value_counts()) #527, 291 and 181 customers.
+#Describe it with words as well.
 
 
 #12
