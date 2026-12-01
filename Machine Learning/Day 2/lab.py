@@ -28,10 +28,11 @@ print(pd.Series(model.coef_, index=X.columns))
 #Like the expected answers expect (lol), there is indeed the values we'd want to see.
 #balcony = 146376
 #distance_center_km = -108987
-#rooms = -59924 (negative).
+#rooms = -59924
 
 #5
-
+new_apartment = pd.DataFrame([{'area_m2' : 65, 'rooms' : 3, 'floor' : 2, 'year_built' : 1995, 'distance_center_km' : 1.8, 'balcony' : 1, 'monthly_fee_kr' : 3500, 'district_Luthagen' : 1, 'district_Sävja' : 0, 'district_Gottsunda' : 0, 'district_Eriksberg' : 0, 'district_Centrum' : 0}])
+print(model.predict(new_apartment[X.columns]).round(3)) #3 296 615.25 = ~ 3 297 000 
 
 #6
 
