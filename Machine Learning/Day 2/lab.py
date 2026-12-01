@@ -35,7 +35,9 @@ new_apartment = pd.DataFrame([{'area_m2' : 65, 'rooms' : 3, 'floor' : 2, 'year_b
 print(model.predict(new_apartment[X.columns]).round(3)) #3 296 615.25 = ~ 3 297 000 
 
 #6
-
+print(churn['churned'].value_counts())
+#Count on '0': 834 (stayed)
+#Count on '1': 166 (left/churned)
 
 #7
 
