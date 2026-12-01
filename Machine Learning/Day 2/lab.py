@@ -68,7 +68,10 @@ from sklearn.tree import export_text
 
 print(export_text(tree, feature_names=list(X.columns)))
 #First column being asked for is 'days_since_last_order' (<= 185.50).
-#WIP: Answer if this being the first thing it asks for as making sense.
+
+#From the available columns in churn, days_since_last_order makes more sense to look at first than orders_last_year, since it is a more comprehensive number.
+#All other columns do not, like newsletter, support_tickets, feel typically non-prio, but rather as additional values.
+#(Emphasis on 'feel') 
 
 #11
 
