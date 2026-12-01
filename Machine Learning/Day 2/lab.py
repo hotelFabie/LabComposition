@@ -40,7 +40,16 @@ print(churn['churned'].value_counts())
 #Count on '1': 166 (left/churned)
 
 #7
+from sklearn.linear_model import LogisticRegression
 
+X = churn.drop(columns=['customer_id', 'churned'])
+y = churn['churned']
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42, stratify=y)
+
+log_reg = LogisticRegression(max_iter=1000)
+log_reg.fit(X_train, y_train)
+
+print(round(log_reg.score(X_test, y_test), 3)) #0.86
 
 #8
 
