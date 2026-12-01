@@ -24,7 +24,11 @@ model.fit(X_train, y_train)
 print(round(model.score(X_test, y_test), 3)) #0.932
 
 #4
-
+print(pd.Series(model.coef_, index=X.columns))
+#Like the expected answers expect (lol), there is indeed the values we'd want to see.
+#balcony = 146376
+#distance_center_km = -108987
+#rooms = -59924 (negative).
 
 #5
 
