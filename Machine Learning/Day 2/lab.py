@@ -64,7 +64,11 @@ print(round(tree.score(X_test, y_test), 3)) #0.855
 #Only slightly lower, but they are very close; if we'd round up one more decimal, it would look the same.
 
 #10
+from sklearn.tree import export_text
 
+print(export_text(tree, feature_names=list(X.columns)))
+#First column being asked for is 'days_since_last_order' (<= 185.50).
+#WIP: Answer if this being the first thing it asks for as making sense.
 
 #11
 
