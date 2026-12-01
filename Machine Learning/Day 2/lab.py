@@ -56,7 +56,12 @@ print(log_reg.predict_proba(X_test[:5]).round(3)) #One inner bracket parenthesis
 print(log_reg.predict(X_test[:5]).round(3)) #The apparent threshold is > 0.5, and none of the predictions show a 1, so none of them indicate at any churning.
 
 #9
+from sklearn.tree import DecisionTreeClassifier
 
+tree = DecisionTreeClassifier(max_depth=3, random_state=42)
+tree.fit(X_train, y_train)
+print(round(tree.score(X_test, y_test), 3)) #0.855
+#Only slightly lower, but they are very close; if we'd round up one more decimal, it would look the same.
 
 #10
 
