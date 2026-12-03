@@ -14,12 +14,22 @@ print(f'shape: {digits.data.shape}, {digits.target[:10]}')
 #shape: (1797, 64)
 #targets: [0 1 2 3 4 5 6 7 8 9]
 
-plt.imshow(digits.images[0], cmap='Greys')
-plt.show() 
+# plt.imshow(digits.images[0], cmap='Greys')
+# plt.show() 
 #shows an 8x8 image of what looks like a 0.
 
 #2
+X = digits.data
+y = digits.target
 
+from sklearn.linear_model import LogisticRegression
+
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42, stratify=y)
+log_reg = LogisticRegression(max_iter=5000)
+log_reg.fit(X_train, y_train)
+
+print(round(log_reg.score(X_test, y_test), 3))
+#0.958
 
 #3
 
