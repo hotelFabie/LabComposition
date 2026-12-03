@@ -118,19 +118,39 @@ print(churn.shape)
 
 #logistic regression > neural network, in this case.
 #1. churn is easily categorized, as it is a binary scenario: you churn/leave or you don't. 
-#2. a risk with a neural network is that we're overfitting, and making a more expensive process than necessary. 
+#2. a risk with a neural network is that we're overfitting (since we have only 1000 entries), and making a more expensive process than necessary. 
 
 #10
 from sklearn.neural_network import MLPRegressor
+from sklearn.metrics import r2_score
+from sklearn.compose import TransformedTargetRegressor
 
 apartments = pd.read_csv(DATA / "apartments.csv")
 
-X = pd.get_dummies(apartments.drop(columns='price_kr'), dtype=int)
 y = apartments['price_kr']
+X = pd.get_dummies(apartments.drop(columns='price_kr'), dtype=int)
 
-X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42, stratify=y)
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
 
-pipe = make_pipeline(StandardScaler(), MLPClassifier(hidden_layer_sizes=(50,50), max_iter=5000, random_state=42))
-pipe.fit(X_train, y_train)
+#MLPRegressor
+mlp_pipe = make_pipeline(StandardScaler(), MLPRegressor(hidden_layer_sizes=(50,50), max_iter=5000, random_state=42))
 
-MLPRegressor() 
+tt = TransformedTargetRegressor(regressor=mlp_pipe, transformer=StandardScaler())
+
+tt.fit(X_train, y_train)
+
+y_pred = tt.predict(X_test)
+
+print(r2_score(y_test, y_pred)) #~0.91
+
+#LinearRegression
+from sklearn.linear_model import LinearRegression
+
+lin_reg = LinearRegression()
+lin_reg.fit(X_train, y_train)
+
+y_pred = lin_reg.predict(X_test)
+
+print(r2_score(y_test, y_pred)) #~0.93
+
+#Not a huge difference, but a better result regardless for the linear regression.
