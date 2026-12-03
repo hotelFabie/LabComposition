@@ -44,7 +44,13 @@ print(round(mlp.score(X_test, y_test), 3))
 #0.983
 
 #4
+from sklearn.metrics import confusion_matrix
+y_pred = log_reg.predict(X_test)
 
+cmx = confusion_matrix(y_test, y_pred)
+print(cmx)
+#diagonal in the middle is where the number matches with itself.
+#the highest confusion aside from these is 4 where the row is 8 and the column is 1, and the second highest is where row 8 is confused for column 9. 
 
 #5
 
