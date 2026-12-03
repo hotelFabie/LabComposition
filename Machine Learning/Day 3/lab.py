@@ -114,7 +114,11 @@ print(f'recall: {round(recall_score(y_test, y_pred), 3)}')
 #0.242
 
 #9
+print(churn.shape)
 
+#logistic regression > neural network, in this case.
+#1. churn is easily categorized, as it is a binary scenario: you churn/leave or you don't. 
+#2. a risk with a neural network is that we're overfitting, and making a more expensive process than necessary. 
 
 #10
-
+#finalmente!!!
