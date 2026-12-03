@@ -45,7 +45,7 @@ print(round(mlp.score(X_test, y_test), 3))
 
 #4
 from sklearn.metrics import confusion_matrix
-y_pred = log_reg.predict(X_test)
+y_pred = mlp.predict(X_test)
 
 cmx = confusion_matrix(y_test, y_pred)
 print(cmx)
@@ -53,28 +53,33 @@ print(cmx)
 #the highest confusion aside from these is 4 where the row is 8 and the column is 1, and the second highest is where row 8 is confused for column 9. 
 
 #5
-sizes = [(5,), (20,), (100,), (100,50)]
+# sizes = [(5,), (20,), (100,), (100,50)]
 
-for size in sizes:
-    size_mlp = MLPClassifier(hidden_layer_sizes=size, max_iter=1000, random_state=42)
-    size_mlp.fit(X_train, y_train)
+# for size in sizes:
+#     size_mlp = MLPClassifier(hidden_layer_sizes=size, max_iter=1000, random_state=42)
+#     size_mlp.fit(X_train, y_train)
 
-    print(f'size {size}: {round(size_mlp.score(X_test, y_test), 3)}')
+#     print(f'size {size}: {round(size_mlp.score(X_test, y_test), 3)}')
 
 #(5,): 0.928 (with ConvergenceWarning), (20,): 0.928, (100,): 0.928, (100,50): 0.928
 
 #6
-plt.plot(mlp.loss_curve_)
-plt.xlabel('epoch')
-plt.ylabel('loss')
-plt.show()
+# plt.plot(mlp.loss_curve_)
+# plt.xlabel('epoch')
+# plt.ylabel('loss')
+# plt.show()
 
 #appearance: a great steep until about halfway through (the epochs), where the decrease is barely visible.
 
-print(f'no. epochs: {mlp.n_iter_}') #was 353 when i ran through this
+# print(f'no. epochs: {mlp.n_iter_}') #was 353 when i ran through this
 
 #7
+import numpy as np
 
+#indexing is still important because it is a one-dimensional array
+network_errors = np.where(y_pred != y_test)[0]
+
+print(y_pred[network_errors[0]], y_test[network_errors[0]])
 
 #8
 
