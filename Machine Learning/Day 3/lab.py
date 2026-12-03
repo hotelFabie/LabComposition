@@ -121,4 +121,16 @@ print(churn.shape)
 #2. a risk with a neural network is that we're overfitting, and making a more expensive process than necessary. 
 
 #10
-#finalmente!!!
+from sklearn.neural_network import MLPRegressor
+
+apartments = pd.read_csv(DATA / "apartments.csv")
+
+X = pd.get_dummies(apartments.drop(columns='price_kr'), dtype=int)
+y = apartments['price_kr']
+
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42, stratify=y)
+
+pipe = make_pipeline(StandardScaler(), MLPClassifier(hidden_layer_sizes=(50,50), max_iter=5000, random_state=42))
+pipe.fit(X_train, y_train)
+
+MLPRegressor() 
