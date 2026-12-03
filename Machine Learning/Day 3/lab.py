@@ -56,15 +56,22 @@ print(cmx)
 sizes = [(5,), (20,), (100,), (100,50)]
 
 for size in sizes:
-    mlp = MLPClassifier(hidden_layer_sizes=size, max_iter=1000, random_state=42)
-    mlp.fit(X_train, y_train)
+    size_mlp = MLPClassifier(hidden_layer_sizes=size, max_iter=1000, random_state=42)
+    size_mlp.fit(X_train, y_train)
 
-    print(f'size {size}: {round(mlp.score(X_test, y_test), 3)}')
+    print(f'size {size}: {round(size_mlp.score(X_test, y_test), 3)}')
 
 #(5,): 0.928 (with ConvergenceWarning), (20,): 0.928, (100,): 0.928, (100,50): 0.928
 
 #6
+plt.plot(mlp.loss_curve_)
+plt.xlabel('epoch')
+plt.ylabel('loss')
+plt.show()
 
+#appearance: a great steep until about halfway through (the epochs), where the decrease is barely visible.
+
+print(f'no. epochs: {mlp.n_iter_}') #was 353 when i ran through this
 
 #7
 
