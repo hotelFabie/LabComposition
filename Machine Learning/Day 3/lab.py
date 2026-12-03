@@ -32,7 +32,16 @@ print(round(log_reg.score(X_test, y_test), 3))
 #0.958
 
 #3
+from sklearn.neural_network import MLPClassifier
 
+X /= 16
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42, stratify=y)
+
+mlp = MLPClassifier(hidden_layer_sizes=(50,), max_iter=1000, random_state=42)
+mlp.fit(X_train, y_train)
+
+print(round(mlp.score(X_test, y_test), 3))
+#0.983
 
 #4
 
