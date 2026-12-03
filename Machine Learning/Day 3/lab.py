@@ -8,3 +8,39 @@ from sklearn.model_selection import train_test_split
 DATA = Path(__file__).parent
 digits = load_digits()
 churn = pd.read_csv(DATA / "churn.csv")
+
+#1
+print(f'shape: {digits.data.shape}, {digits.target[:10]}')
+#shape: (1797, 64)
+#targets: [0 1 2 3 4 5 6 7 8 9]
+
+plt.imshow(digits.images[0], cmap='Greys')
+plt.show() 
+#shows an 8x8 image of what looks like a 0.
+
+#2
+
+
+#3
+
+
+#4
+
+
+#5
+
+
+#6
+
+
+#7
+
+
+#8
+
+
+#9
+
+
+#10
+
