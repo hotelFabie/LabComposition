@@ -82,7 +82,36 @@ network_errors = np.where(y_pred != y_test)[0]
 print(y_pred[network_errors[0]], y_test[network_errors[0]])
 
 #8
+from sklearn.metrics import recall_score
 
+X = churn.drop(columns=['customer_id', 'churned'])
+y = churn['churned']
+
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42, stratify=y)
+
+#before scaling
+mlp_task_8 = MLPClassifier(hidden_layer_sizes=(20,), max_iter=1000, random_state=42)
+mlp_task_8.fit(X_train, y_train)
+
+y_pred = mlp_task_8.predict(X_test)
+
+print(f'accuracy: {round(mlp_task_8.score(X_test, y_test), 3)}')
+print(f'recall: {round(recall_score(y_test, y_pred), 3)}')
+#0.85
+#0.121
+
+#after scaling
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+
+pipe = make_pipeline(StandardScaler(), MLPClassifier(hidden_layer_sizes=(20,), max_iter=1000, random_state=42))
+pipe.fit(X_train, y_train)
+
+y_pred = pipe.predict(X_test)
+print(f'accuracy: {round(pipe.score(X_test, y_test), 3)}')
+print(f'recall: {round(recall_score(y_test, y_pred), 3)}')
+#0.85
+#0.242
 
 #9
 
