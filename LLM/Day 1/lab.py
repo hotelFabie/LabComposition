@@ -80,3 +80,14 @@ for i in range(3):
 ask('My name is Alex.')
 ask('What is my name?')
 #The model has no memory implemented, so each call is seen as separate and non-related.
+
+#:::7
+ask('What is the newest version of Python you know about?')
+#It suggests that you check the official Python website to find current or upcoming versions.
+
+ask('What happened in the news yesterday?')
+#It mentions that it cannot provide real-time news, and suggests news-related resources. 
+
+#We aren't actively inserting or training the model, so its knowledge base is only the data it was trained on. 
+#It has for example been trained - not equally thoroughly - on different languages which do not have full support, so it is as good in the languages
+#as how it has been trained: https://ollama.com/library/llama3.2
