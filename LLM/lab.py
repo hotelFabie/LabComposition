@@ -50,13 +50,28 @@ response = ollama.chat(model=MODEL, messages=[{"role" : "user", "content": "Expl
 text = response.message.content
 print(text)
 
-def ask(prompt, temperature=0.7) -> ollama.ChatResponse:
+def ask(prompt, temperature=0.7) -> None:
     response = ollama.chat(model=MODEL, messages=[{"role" : "user", "content" : prompt}], options={"temperature" : temperature})
 
-    return response.message.content
+    print(response.message.content)
 
-print(ask("Write 'Good day' in 3 different languages."))
+ask("Write 'Good day' in 3 different languages.")
 
 # 1. French: "Bonne journée" (pronounced "bone zhoh-reh")
 # 2. Spanish: "Buenos días" (pronounced "bweh-nohs dee-ahs")
 # 3. German: "Guten Tag" (pronounced "goo-ten tahg")
+
+#:::5
+prompt = "Suggest one name for a new bike shop. Answer with the name only."
+
+#Temperature: 0
+for i in range(3):
+    ask(prompt, temperature=0)
+#Same result every time: Pedal & Co.
+
+#Temperature: 1.5
+for i in range(3):
+    ask(prompt, temperature=1.5)
+#Three of several somewhat similar and possible results: Wheels & Co., Pedal & Co., Gearheads Garage
+
+#A higher temperature tends to give more creative and less straight-to-the-point names, such as merging together a word related to bikes alongside a suffix/prefix attached to it.
