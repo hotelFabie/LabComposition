@@ -92,15 +92,13 @@ def ask(prompt, temperature=0.7) -> None:
 # #It has for example been trained - not equally thoroughly - on different languages which do not have full support, so it is as good in the languages
 # #as how it has been trained: https://ollama.com/library/llama3.2
 
-#-----
+# #:::8
+# for i in range(5):
+#     ask('How many times does the letter r appear in the word strawberry?')
+# #Answers: 'three', 'twice', 'twice', 'twice', '3'
 
-#:::8
-for i in range(5):
-    ask('How many times does the letter r appear in the word strawberry?')
-#Answers: 'three', 'twice', 'twice', 'twice', '3'
-
-print('strawberry'.count('r'))
-#Answer: 3
+# print('strawberry'.count('r'))
+# #Answer: 3
 
 #A token mustn't be a full word, it can be a big or a small part of a word. So first of all, it doesn't count every letter with a function.
 #Secondly, since models are prediction based, it can likely have each token with every unique r correctly and still not consider counting. 
@@ -114,6 +112,40 @@ print('strawberry'.count('r'))
 #in otherwords the increased chance of it picking less likely words, to make it seem more colorful in its conversation style.
 #In short, the chatbot is not as smart as you might think, since it does not consider information contextually.
 
-
 #:::10
+import time
 
+MODEL_VER_1B = "llama3.2:1b"
+
+#Just being consistent with the formatting, so another method will be necessary.
+def ask_1b(prompt, temperature=0.7) -> None:
+    response = ollama.chat(model=MODEL_VER_1B, messages=[{"role" : "user", "content" : prompt}], options={"temperature" : temperature})
+
+    print(response.message.content)
+
+#Llama 3.2 answers
+start = time.perf_counter()
+
+ask("What is the northernmost city of Hokkaido called?")
+
+ask("What is the distance between Stockholm and Nairobi?")
+
+ask("What are some cities I should visit?")
+
+print(f'Iteration through all the questions with Ollama 3.2: {time.perf_counter() - start}')
+
+#Llama 3.2-1b counterpart answers
+start_1b = time.perf_counter()
+
+ask_1b("What is the northernmost city of Hokkaido called?")
+
+ask_1b("What is the distance between Stockholm and Nairobi?")
+
+ask_1b("What are some cities I should visit?")
+
+print(f'Iteration through all the questions with Ollama 3.2-1b: {time.perf_counter() - start_1b}')
+
+#It takes about twice the amount of time to iterate through all questions with 3.2, in comparison to its light version 3.2-1b.
+
+#The answers differ a bit every time, but the light model definitely gives fewer examples and shorter, more general answers.
+#On facts, it guesses closer to the area we're more curious about with the normal 3.2 model, where it always picks a place in Japan on the first question, and never Japan with 3.2-1b.
