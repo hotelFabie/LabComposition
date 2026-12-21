@@ -75,3 +75,8 @@ for i in range(3):
 #Three of several somewhat similar and possible results: Wheels & Co., Pedal & Co., Gearheads Garage
 
 #A higher temperature tends to give more creative and less straight-to-the-point names, such as merging together a word related to bikes alongside a suffix/prefix attached to it.
+
+#:::6
+ask('My name is Alex.')
+ask('What is my name?')
+#The model has no memory implemented, so each call is seen as separate and non-related.
