@@ -106,3 +106,14 @@ print('strawberry'.count('r'))
 #Secondly, since models are prediction based, it can likely have each token with every unique r correctly and still not consider counting. 
 #So the model either isn't very sophisticated, or it doesn't have a separate more logical part attached in the generation pipeline.
 
+#:::9
+#A chatbot never actually knows what you say, but works as a guessing machine. It reads your message and creates small units called tokens, and uses those and the
+#information it has been trained on to guess the next token, like the token 'co' having a big chance of shaping the word "coexist" with the likely token "exist", or the second most common being "working".
+#So when the chatbot has underwent training, it has learned how to break down words into patterns, where common words which are crucial to be known for a comprehensible output are often one token.
+#By default, a chatbot will predict what to say based on the most likely next token, but you can also increase its temperature, 
+#in otherwords the increased chance of it picking less likely words, to make it seem more colorful in its conversation style.
+#In short, the chatbot is not as smart as you might think, since it does not consider information contextually.
+
+
+#:::10
+
