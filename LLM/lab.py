@@ -1,7 +1,7 @@
 import ollama
 MODEL = "llama3.2"
 
-#1
+#:::1
 #一 
 #>>> What is the capital of Stockholm?
 #Stockholm is a city, not a country. It is the capital and largest city of Sweden. So, there is no capital of Stockholm, as it is already the capital of Sweden.
@@ -26,7 +26,7 @@ MODEL = "llama3.2"
 
 # In modern times, "lagom" has gained popularity worldwide as a way of life, encouraging people to focus on what's truly important and to find contentment in the simple things.
 
-#2
+#:::2
 response = ollama.chat(model=MODEL, messages=[{"role" : "user", "content": "Explain what a large language model is in two sentences."}])
 text = response.message.content
 print(text)
@@ -34,7 +34,7 @@ print(text)
 #Answer:
 #A large language model is a type of artificial intelligence designed to process and generate human-like language, using complex algorithms and vast amounts of training data to learn patterns and relationships in language. By learning from vast amounts of text data, large language models can generate responses to a wide range of questions, complete tasks, and even create original content, such as text or dialogue.
 
-#3
+#:::3
 print(f'Prompt tokens: {response.prompt_eval_count} | Answer tokens: {response.eval_count}')
 #Prompt tokens: 37 | Answer tokens: 74
 
@@ -44,3 +44,19 @@ print(text_length)
 
 print(f'Tokens per word: {round(response.eval_count / text_length, 2)}')
 #Between about 1.15-1.2
+
+#:::4
+response = ollama.chat(model=MODEL, messages=[{"role" : "user", "content": "Explain what a large language model is in two sentences."}])
+text = response.message.content
+print(text)
+
+def ask(prompt, temperature=0.7) -> ollama.ChatResponse:
+    response = ollama.chat(model=MODEL, messages=[{"role" : "user", "content" : prompt}], options={"temperature" : temperature})
+
+    return response.message.content
+
+print(ask("Write 'Good day' in 3 different languages."))
+
+# 1. French: "Bonne journée" (pronounced "bone zhoh-reh")
+# 2. Spanish: "Buenos días" (pronounced "bweh-nohs dee-ahs")
+# 3. German: "Guten Tag" (pronounced "goo-ten tahg")
