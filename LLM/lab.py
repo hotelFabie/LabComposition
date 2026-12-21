@@ -1,0 +1,46 @@
+import ollama
+MODEL = "llama3.2"
+
+#1
+#一 
+#>>> What is the capital of Stockholm?
+#Stockholm is a city, not a country. It is the capital and largest city of Sweden. So, there is no capital of Stockholm, as it is already the capital of Sweden.
+
+#二
+# >>> How do you say "Hello" in Russian?
+# In Russian, there are a few ways to say "Hello":
+
+# - "Zdravstvuyte" (ZDRAHV-stvoo-yeh-teh) - This is a formal way of saying "Hello" and literally means "You're welcome".
+# - "Privyet" (PREE-vyet) - This is an informal way of saying "Hello" and is often used among friends or in casual situations.
+# - "Svoi dni" (SVOY dnee) - This means "good day" or "have a good day".
+
+# Note that in Russian culture, it's customary to greet someone with a handshake or a kiss on the cheek, depending on the level of formality and the relationship with the person.
+
+#三
+# >>> What does 'lagom' mean in English?
+# "Lagom" is a Swedish word that means "not too little, not too much, just right." It's often used to describe a balanced or moderate approach to something, whether it's eating, spending, or just life in 
+# general.
+
+# In Sweden, "lagom" is considered a key concept that values simplicity, sustainability, and contentment. It's often associated with the traditional Swedish values of frugality, self-sufficiency, and a 
+# strong connection to nature.
+
+# In modern times, "lagom" has gained popularity worldwide as a way of life, encouraging people to focus on what's truly important and to find contentment in the simple things.
+
+#2
+response = ollama.chat(model=MODEL, messages=[{"role" : "user", "content": "Explain what a large language model is in two sentences."}])
+text = response.message.content
+print(text)
+
+#Answer:
+#A large language model is a type of artificial intelligence designed to process and generate human-like language, using complex algorithms and vast amounts of training data to learn patterns and relationships in language. By learning from vast amounts of text data, large language models can generate responses to a wide range of questions, complete tasks, and even create original content, such as text or dialogue.
+
+#3
+print(f'Prompt tokens: {response.prompt_eval_count} | Answer tokens: {response.eval_count}')
+#Prompt tokens: 37 | Answer tokens: 74
+
+text_length = len(text.split())
+print(text_length)
+#75
+
+print(f'Tokens per word: {round(response.eval_count / text_length, 2)}')
+#Between about 1.15-1.2
