@@ -70,36 +70,89 @@ with open(rental_prices_path, 'r') as file:
 #-----
 
 #4
-#Output format: 
-#Same price list: 
-#-ask for a) the four bikes types as a bullet list
-#-b) a Markdown table with bike type and price per day.
-#-c) only the cheapest bike type, one word.
 
-def get_rental_prompt(question):
-    return f"""
-    {question}
+# def get_rental_prompt(question):
+#     return f"""
+#     {question}
 
-    Rental data:
-    ###
-    {rental_prices_data}
-    ###
-    """
+#     Rental data:
+#     ###
+#     {rental_prices_data}
+#     ###
+#     """
 
-#a)
-prompt_a = get_rental_prompt('Can you give a bullet list of the four bike types?')
+# #a)
+# prompt_a = get_rental_prompt('Can you give a bullet list of the four bike types?')
 
-print(f'A:\n{ask(prompt_a)}')
-#Result: A bullet point list with each bike type.
+# print(f'A:\n{ask(prompt_a)}')
+# #Result: A bullet point list with each bike type.
 
-prompt_b = get_rental_prompt('Can you write out a Markdown table with each bike type and their price per day? Do not include additional costs.')
+# prompt_b = get_rental_prompt('Can you write out a Markdown table with each bike type and their price per day? Do not include additional costs.')
 
-#b)
-print(f'B:\n{ask(prompt_b)}')
-#Result: A Markdown format of the bike types with their prices (will look a bit uneven in the terminal, but you see what it represents).
+# #b)
+# print(f'B:\n{ask(prompt_b)}')
+# #Result: A Markdown format of the bike types with their prices (will look a bit uneven in the terminal, but you see what it represents).
 
-prompt_c = get_rental_prompt('Write out the cheapest bike type, in one word.')
+# prompt_c = get_rental_prompt('Write out the cheapest bike type, in one word.')
 
-#c)
-print(f'C:\n{ask(prompt_c)}')
-#Result: Kids
+# #c)
+# print(f'C:\n{ask(prompt_c)}')
+# #Result: Kids
+
+#-----
+
+#5
+
+customer_messages_path = f'{DATA}/brightline/customer_messages.txt' 
+
+with open(customer_messages_path, 'r') as file:
+    customer_messages_data = file.read()
+
+customer_messages_split = customer_messages_data.split("---")
+
+#print(customer_messages_split) <-- To preview the data.
+
+#Zero-shot
+zero_shot_prompt = f"""
+Classify each message as booking, repair, complaint, damager or other.
+
+Customer messages data:
+###
+{customer_messages_split}
+###
+"""
+
+print(ask(zero_shot_prompt))
+#There are 8, in this order: booking, booking, complaint, repair, booking, complaint, booking, other
+
+#Few-shot
+few_shot_prompt = f"""
+Classify each message as booking, repair, complaint, damager or other.
+
+Message: The bike battery ran out, and I can not proceed forwards to my destination in this pace. Can you please help me?
+Category: repair
+
+Message: I want to book an e-bike for me and my friend, since we want to go out and travel! 
+Category: booking
+
+Message: The bike I received was completely different from the picture, and it doesn't even work! I've payed for nothing!
+Category: complaint
+
+Customer messages data:
+###
+{customer_messages_split}
+###
+"""
+
+print(ask(few_shot_prompt))
+#Technically 11 due to pre-training, but there are actually 8.
+#In the following order: complaint, booking, complaint, repair, other, complaint, booking, other.
+
+#They are the same on everything except:
+#1: booking vs. complaint
+#5: booking vs. other
+
+#-----
+
+#6
+
