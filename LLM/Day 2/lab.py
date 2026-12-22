@@ -298,3 +298,31 @@ print(ask("Give me information about the cargo bike. Make sure to mention the pr
 #Format: At most 4 sentences, kind introduction, kind greeting in the end. 
 #Examples: *If possible, two earlier mails concerning the same issue, otherwise none*
 #Constraints: Only use the customer's message to answer.  
+
+#---
+
+#Jag kan skriva in saker här, det är nemas proppi. =]
+
+#10
+
+#Write a system prompt that makes the model ask a follow-up question when important information is missing, instead of guessing.
+#Test it with the following: 
+#-"I want to rent a bike."
+#-"I want to rent a city bike for 2 days from Monday."
+
+# prompt_context = f"""
+# Rental data:
+# ###
+# {rental_prices_data}
+# ###
+# """
+
+system_prompt = "You are a customer service representative for a bike store. Before confirming the request, check if minimum information (bike type, rental duration, start date) is provided. If important information is missing or unclear, ask 1 concise follow-up question. Do not guess or assume missing information. If all minimum information is available, summarise and confirm the user's request."
+
+#Rent a bike.
+print(f'PROMPT 1\n{ask("I want to rent a bike.", system=system_prompt)}')
+#Will ask for a specific type of bike, to start with.
+
+#Rent a city bike for 2 days from Monday.
+print(f'PROMPT 2\n{ask("I want to rent a city bike for 2 days from Monday.", system=system_prompt)}')
+#Result: Just a confirmation, as in: "To confirm, you'd like to ... for ..., correct?"
