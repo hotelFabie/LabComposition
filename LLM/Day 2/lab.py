@@ -24,6 +24,8 @@ def ask(prompt, system=None, temperature=0.7):
 # print(ask('Write to a customer who does not know much about points to consider when buying a bike. Do not use an introduction, ending or conclusion. Give an answer that contains only 3 short tips, listed as bullet points.'))
 # #Result: Three tips.
 
+#-----
+
 #2
 
 # #Without the system prompt.
@@ -37,43 +39,67 @@ def ask(prompt, system=None, temperature=0.7):
 #With the system prompt, the answer comes off as a salesperson within a store, greeting a customer who has just entered, where they answer with 2 invitational sentences.
 #Whatever the numbers are, it generates without certainty, like how these specific bikes are designed for the ages 6-12.
 
+#-----
+
 #3
-
-
-#brightline wa hontou ni jouhou ga takusan arimasu ne.
-
-#Give the model the facts.
-#Read the .txt file into a string. 
-#Then put it in the prompt between ### markers.
-#Ask how much e-bike cost 3 days.
-#Check answer yourself: With price list.
-
-#So first, we must know how to read in the text. 
-
-#brightline/rental_prices.txt
-#_______
 
 rental_prices_path = f'{DATA}/brightline/rental_prices.txt' 
 
 with open(rental_prices_path, 'r') as file:
     rental_prices_data = file.read()
 
-prompt = f"""
-How much does an e-bike cost for 3 days?
+# prompt = f"""
+# How much does an e-bike cost for 3 days?
 
-Rental data:
-###
-{rental_prices_data}
-###
-"""
+# Rental data:
+# ###
+# {rental_prices_data}
+# ###
+# """
 
-#Uncomment soon
-print(ask(prompt)) #It calculates it to 89.25 euros + deposit of 100 euros, so 189.25 euros in total.
+# print(ask(prompt)) #It calculates it to 89.25 euros + deposit of 100 euros, so 189.25 euros in total.
 
-print(f'\nActual data:\n{(rental_prices_data)}')
-#Following the actual data, 3 days or more give 15% off, so 85% of the actual price. It is 35 euros per day, so 35 * 3 = 105 euros.
-#So:
-base_cost = (35 * 3) * 0.85
-print(base_cost) # 89.25
-#Then there is indeed the deposit of 100 euros, so it becomes the same price as it was calculated.
-#That is, if we do not buy a child seay or a phone holder. 
+# print(f'\nActual data:\n{(rental_prices_data)}')
+# #Following the actual data, 3 days or more give 15% off, so 85% of the actual price. It is 35 euros per day, so 35 * 3 = 105 euros.
+# #So:
+# base_cost = (35 * 3) * 0.85
+# print(base_cost) # 89.25
+# #Then there is indeed the deposit of 100 euros, so it becomes the same price as it was calculated.
+# #That is, if we do not buy a child seay or a phone holder. 
+
+#-----
+
+#4
+#Output format: 
+#Same price list: 
+#-ask for a) the four bikes types as a bullet list
+#-b) a Markdown table with bike type and price per day.
+#-c) only the cheapest bike type, one word.
+
+def get_rental_prompt(question):
+    return f"""
+    {question}
+
+    Rental data:
+    ###
+    {rental_prices_data}
+    ###
+    """
+
+#a)
+prompt_a = get_rental_prompt('Can you give a bullet list of the four bike types?')
+
+print(f'A:\n{ask(prompt_a)}')
+#Result: A bullet point list with each bike type.
+
+prompt_b = get_rental_prompt('Can you write out a Markdown table with each bike type and their price per day? Do not include additional costs.')
+
+#b)
+print(f'B:\n{ask(prompt_b)}')
+#Result: A Markdown format of the bike types with their prices (will look a bit uneven in the terminal, but you see what it represents).
+
+prompt_c = get_rental_prompt('Write out the cheapest bike type, in one word.')
+
+#c)
+print(f'C:\n{ask(prompt_c)}')
+#Result: Kids
