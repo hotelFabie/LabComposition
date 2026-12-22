@@ -190,16 +190,88 @@ with open(rental_prices_path, 'r') as file:
 
 # #In one fortunate case, it calculated both to be the actual total 214.2, and sometimes values within a range between half and double the real total. 
 
+#-----
+
 #7
-#Say what to do, not only what not to do.
-#Ask for an explanation of how e-bike batteries work.
-#First, #Don't use technical words.
-#Then, with "Use words a 12-year-old understands, and compare the battery to something from everyday life."
 
-print(ask("Can you give an explanation of how e-bike batteries work? Don't use technical words."))
+# print(ask("Can you give an explanation of how e-bike batteries work? Don't use technical words."))
 
-print(ask("Use words a 12-year-old understands, and compare the battery to something from everyday life."))
-#This second answer gives more certainty and positivity, and it actually uses fewer technical words than the prompt where we explicitly request for them to not be
-#included.
+# print(ask("Use words a 12-year-old understands, and compare the battery to something from everyday life."))
+# #This second answer gives more certainty and positivity, and it actually uses fewer technical words than the prompt where we explicitly request for them to not be
+# #included.
+
+#-----
 
 #8
+#Iterate. Write a prompt for a product text about the cargo bike: exactly 3 sentences.
+#Improving the prompt at least three times. 
+
+#Keeping every version in a comment, write what was changed.
+
+cargo_prompt_base = f"""
+
+Rental data: 
+###
+{rental_prices_data}
+###
+"""
+
+#v1:
+# print(ask("Give me information about the cargo bike." + cargo_prompt_base))
+#Result: It gives info about the cargo bike, but also a lot of general information not specific to a cargo bike.
+
+#VERSION 1, TEXT:
+# Here's the product information about the cargo bike:
+
+# **Product Details:**
+
+# * Name: Cargo Bike
+# * Price per day: €45
+# * Discount for rentals of 3 days or more: 15% off total price
+# * Equivalent to 5 days: €45 x 5 = €225 (same as 7 days)
+# * Weekly equivalent: 7 days = €45 x 7 = €315 (same as 5 days)
+# * Discounts for longer rentals apply automatically
+# * Deposit required: €100 (for e-bikes and cargo bikes)
+# * Deposit paid back when bike is returned without damage
+# * Minimum age requirement for e-bikes and cargo bikes: 16 years old
+# * Child seat: €5 per rental (not per day)
+# * Phone holder: €2 per rental (not per day)
+
+# **Additional Information:**
+
+# * Helmets are provided free of charge with every rental
+# * Rentals of 3 days or more qualify for a 15% discount
+# * A week's rental (7 days) is equivalent to 5 days in terms of price
+# It seems like you forgot to ask a question or provide a topic for me to help with. Would you like to ask a question, share a problem, or discuss a topic? I'm here to help!
+
+# #v2:
+# print(ask("Give me information about the cargo bike. The answer must be exactly 3 sentences." + cargo_prompt_base))
+# #Result: 3 sentences. Already explains about the price.
+
+#VERSION 2, TEXT:
+# Here is the product information about the cargo bike in exactly 3 sentences:
+# The cargo bike rental costs 45 euro per day, with discounts available for rentals of 3 days or more. Rentals of 3 days or more receive a 15% discount, 
+# and a week-long rental costs the same as a 5-day rental. To rent a cargo bike, customers must be at least 16 years old and are required to pay a 100 euro deposit, 
+# which is returned when the bike is returned without damage.
+
+
+#v3:
+# print(ask("Give me information about the cargo bike. Make sure to mention the price. The answer must be exactly 3 sentences." + cargo_prompt_base))
+# #Result: More descriptive, but does not give us information about the space for children.
+
+#VERSION 3, TEXT:
+# A cargo bike is a versatile, eco-friendly transportation option that allows riders to carry passengers or goods, 
+# making it an ideal choice for families, commuters, or businesses. 
+# The rental price for a cargo bike is 45 euro per day, with discounts available for longer rentals and members. 
+# Additionally, customers must be at least 16 years old to rent a cargo bike, 
+# and a deposit of 100 euro is required for e-bikes and cargo bikes, which is refundable upon return.
+
+#v4
+print(ask("Give me information about the cargo bike. Make sure to mention the price, and exactly how many children it can fit. The answer must be exactly 3 sentences." + cargo_prompt_base))
+#Result: Seemingly entirely correct.
+
+#VERSION 4, TEXT:
+# A cargo bike is a type of bike designed to carry children or cargo, and it can fit 2 children. 
+# The rental price for a cargo bike is 45 euro per day, with discounts available for longer rentals. 
+# Additionally, a 100 euro deposit is required for cargo bike rentals, 
+# but it will be returned when the bike is returned without damage.
