@@ -26,11 +26,11 @@ def ask(prompt, system=None, temperature=0.7):
 
 #2
 
-#Without the system prompt.
-print(ask("Can I rent a bike for my 10-year-old?"))
+# #Without the system prompt.
+# print(ask("Can I rent a bike for my 10-year-old?"))
 
-#With the system prompt.
-print(ask("Can I rent a bike for my 10-year-old?", system="You are a friendly support agent for Brightline Bikes, a bike rental shop. Answer in at most 2 sentences."))
+# #With the system prompt.
+# print(ask("Can I rent a bike for my 10-year-old?", system="You are a friendly support agent for Brightline Bikes, a bike rental shop. Answer in at most 2 sentences."))
 
 #Change:
 #Without the system prompt, it communicates mostly through bullet points, and it is not specific enough to act as anything, so it simply just gives many points of consideration.
@@ -39,3 +39,41 @@ print(ask("Can I rent a bike for my 10-year-old?", system="You are a friendly su
 
 #3
 
+
+#brightline wa hontou ni jouhou ga takusan arimasu ne.
+
+#Give the model the facts.
+#Read the .txt file into a string. 
+#Then put it in the prompt between ### markers.
+#Ask how much e-bike cost 3 days.
+#Check answer yourself: With price list.
+
+#So first, we must know how to read in the text. 
+
+#brightline/rental_prices.txt
+#_______
+
+rental_prices_path = f'{DATA}/brightline/rental_prices.txt' 
+
+with open(rental_prices_path, 'r') as file:
+    rental_prices_data = file.read()
+
+prompt = f"""
+How much does an e-bike cost for 3 days?
+
+Rental data:
+###
+{rental_prices_data}
+###
+"""
+
+#Uncomment soon
+print(ask(prompt)) #It calculates it to 89.25 euros + deposit of 100 euros, so 189.25 euros in total.
+
+print(f'\nActual data:\n{(rental_prices_data)}')
+#Following the actual data, 3 days or more give 15% off, so 85% of the actual price. It is 35 euros per day, so 35 * 3 = 105 euros.
+#So:
+base_cost = (35 * 3) * 0.85
+print(base_cost) # 89.25
+#Then there is indeed the deposit of 100 euros, so it becomes the same price as it was calculated.
+#That is, if we do not buy a child seay or a phone holder. 
