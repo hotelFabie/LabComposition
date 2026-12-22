@@ -157,37 +157,49 @@ with open(rental_prices_path, 'r') as file:
 
 #6
 
-membership_path = f'{DATA}/brightline/membership.txt' 
+# membership_path = f'{DATA}/brightline/membership.txt' 
 
-with open(membership_path, 'r') as file:
-    membership_data = file.read()
+# with open(membership_path, 'r') as file:
+#     membership_data = file.read()
 
-prompt_start = "A member rents 2 e-bikes for 4 days. What is the total price?"
+# prompt_start = "A member rents 2 e-bikes for 4 days. What is the total price?"
 
-prompt_step_description = "Calculate it step by step, and then give the total."
+# prompt_step_description = "Calculate it step by step, and then give the total."
 
-prompt_base = f"""
+# prompt_base = f"""
 
-Rental data and membership data:
-###
-{rental_prices_data, membership_data}
-###
-"""
+# Rental data and membership data:
+# ###
+# {rental_prices_data, membership_data}
+# ###
+# """
 
-membership_path = f'{DATA}/brightline/membership.txt' 
+# membership_path = f'{DATA}/brightline/membership.txt' 
 
-with open(membership_path, 'r') as file:
-    membership_data = file.read()
+# with open(membership_path, 'r') as file:
+#     membership_data = file.read()
 
-#Without steps
-print(f'--WITHOUT STEPS--\n{ask(prompt_start + prompt_base)}')
+# #Without steps
+# print(f'--WITHOUT STEPS--\n{ask(prompt_start + prompt_base)}')
 
-#With steps
-print(f'--WITH STEPS--\n{ask(prompt_start + prompt_step_description + prompt_base)}')
+# #With steps
+# print(f'--WITH STEPS--\n{ask(prompt_start + prompt_step_description + prompt_base)}')
 
-actual_total = ((35 * 4 * 2) * 0.85) * 0.9
-print(actual_total) #214.2
+# actual_total = ((35 * 4 * 2) * 0.85) * 0.9
+# print(actual_total) #214.2
 
-#In one fortunate case, it calculated both to be the actual total 214.2, and sometimes values within a range between half and double the real total. 
+# #In one fortunate case, it calculated both to be the actual total 214.2, and sometimes values within a range between half and double the real total. 
 
 #7
+#Say what to do, not only what not to do.
+#Ask for an explanation of how e-bike batteries work.
+#First, #Don't use technical words.
+#Then, with "Use words a 12-year-old understands, and compare the battery to something from everyday life."
+
+print(ask("Can you give an explanation of how e-bike batteries work? Don't use technical words."))
+
+print(ask("Use words a 12-year-old understands, and compare the battery to something from everyday life."))
+#This second answer gives more certainty and positivity, and it actually uses fewer technical words than the prompt where we explicitly request for them to not be
+#included.
+
+#8
