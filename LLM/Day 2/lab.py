@@ -275,3 +275,26 @@ print(ask("Give me information about the cargo bike. Make sure to mention the pr
 # The rental price for a cargo bike is 45 euro per day, with discounts available for longer rentals. 
 # Additionally, a 100 euro deposit is required for cargo bike rentals, 
 # but it will be returned when the bike is returned without damage.
+
+#---
+
+#9
+
+#Basis to rewrite it.
+#Role: Who should the model be?
+#Task: What exactly should it do?
+#Context: What does it need to know?
+#Format: What should the answer look like?
+#Examples: Can you show what you want?
+#Constraints: What are the rules?
+
+#Before
+#"Help me with an email to a customer."
+
+#After
+#Role: You are an expert on customer service.
+#Task: Answer the provided questions from the customer.
+#Context: The contents of the message
+#Format: At most 4 sentences, kind introduction, kind greeting in the end. 
+#Examples: *If possible, two earlier mails concerning the same issue, otherwise none*
+#Constraints: Only use the customer's message to answer.  
