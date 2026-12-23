@@ -62,12 +62,13 @@ class Ticket(BaseModel):
 
 #Specify for the system role: Mentioning what range to use, and what to consider. 
 for idx, message in enumerate(customer_messages, start=1):
-    response = ollama.chat(model=MODEL, format=Ticket.model_json_schema(), messages=[{"role" : "user", "content" : message}])
+    response = ollama.chat(model=MODEL, format=Ticket.model_json_schema(), messages=[
+        {"role" : "user", "content" : message},
+        {"role" : "system", "content" : "When you convert the message, make sure the urgency is between the range of 1-5."}]
+    )
     ticket = Ticket.model_validate_json(response.message.content) 
     print(f"{idx}> : {ticket}")
-
-#
-
+#Laura's entry has urgency 5, and is the only one with that level. Most messages get the urgency level 2.
 
 #4
 
