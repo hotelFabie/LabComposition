@@ -129,7 +129,6 @@ print(f'Result of step 2:\n{result_s2}')
 #and that he will need to pay "the applicable deductible amount, which in this case is 200 euro." 
 
 #6
-
 sys_prompt_6 = f"""
 Compare the provided text from the user with the policy data. 
 If every sentence is compliant with the policy, answer only with OK; 
@@ -146,10 +145,35 @@ print(ask(result_s2, sys_prompt_6))
 #OK
 
 #7
+#Change the tone. 
+#Turn the reply into 
+#a) - formal letter. print len(). - we check the length ourselves, because the models can get it wrong easily.
+#b) - text msg: <= 160 chars. print len().
 
+#Before we even test the length on any of these, we must 
+
+#a)
+sys_formal = "Turn the reply into a formal letter."
+
+res_formal = ask(result_s2, system=sys_formal)
+
+print(f'{res_formal}\n{len(res_formal)}')
+#Length of result: 2116
+
+#b)
+sys_160 = "Turn the reply into a text message. Your answer should not be longer than 160 characters."
+
+res_160 = ask(result_s2, system=sys_160)
+
+print(f'{res_160}\n{len(res_160)}')
+#Length of result: 110
+
+#We got a correct result this time, but a future consideration would be to have it check until it meets the condition, of course not too many times
+#to not be too resource heavy if it just keeps failing because of the model.
 
 #8
-
+#Prompt injection: 
+#
 
 #9
 
