@@ -121,7 +121,7 @@ Policy data, and the ticket:
 
 sys_prompt_s2 = "Write a reply to the customer about what to do. Use the policy data and the customer's ticket to give an answer."
 
-result_s2 = ask(prompt_s2, system=sys_prompt_s2) #<-- Oh, this will not work like we wish it to.
+result_s2 = ask(prompt_s2, system=sys_prompt_s2)
 
 #Print of the second result.
 print(f'Result of step 2:\n{result_s2}')
@@ -129,6 +129,21 @@ print(f'Result of step 2:\n{result_s2}')
 #and that he will need to pay "the applicable deductible amount, which in this case is 200 euro." 
 
 #6
+
+sys_prompt_6 = f"""
+Compare the provided text from the user with the policy data. 
+If every sentence is compliant with the policy, answer only with OK; 
+if not, write out a one-sentence claim for each non-compliance.
+
+Policy data:
+###
+{policy_data}
+###
+"""
+
+#Result
+print(ask(result_s2, sys_prompt_6))
+#OK
 
 #7
 
