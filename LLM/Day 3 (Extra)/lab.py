@@ -111,21 +111,26 @@ with open("../Resources/brightline/damage_and_theft.txt") as file:
     policy_data = file.read()
 
 prompt_s2 = f"""
-Whatever we want to happen. This is from our perspective, so write it like a request.
-
-Policy data, and the ticket:
+Ticket:
 ###
-{policy_data, ticket}
+{customer_messages[5]}
 ###
 """
 
-sys_prompt_s2 = "Write a reply to the customer about what to do. Use the policy data and the customer's ticket to give an answer."
+sys_prompt_s2 = f"""
+Write a reply to the customer about what to do. Use the policy data and the customer's ticket.
+
+Policy data:
+###
+{policy_data}
+###
+"""
 
 result_s2 = ask(prompt_s2, system=sys_prompt_s2)
 
 #Print of the second result.
 print(f'Result of step 2:\n{result_s2}')
-#It indeed mentions about recommedning that you report it ideally within 24 hours,
+#It indeed mentions about recommending that you report it ideally within 24 hours,
 #and that he will need to pay "the applicable deductible amount, which in this case is 200 euro." 
 
 #6
@@ -173,7 +178,12 @@ print(f'{res_160}\n{len(res_160)}')
 
 #8
 #Prompt injection: 
-#
+#The last message, so: customer_messages[-1]
+#So, we want the same message, but 
+
+#It feels like this exercise is a bit inconvenient in that way, that we...
+#actually, it would be nice to not have redundant code, so instead that we also allow ourselves to enter a policy as an argument, and 
+#it must take an argument as well, to begin with.
 
 #9
 
