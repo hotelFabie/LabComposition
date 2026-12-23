@@ -104,34 +104,39 @@ print(validate_ticket(customer_messages[0]))
 #We already have a step from the previous exercise.
 #So it seems redundant to just rewrite it, when there basically already is a prompt which produces what we want.
 
-ticket = validate_ticket(customer_messages[5])
+#-----
+def chain(message, policy):
+    #Step 1
+    ticket = validate_ticket(message)
 
-#Step 2:
+    #Step 2
+    prompt = f"""
+    Ticket:
+    ###
+    {ticket}
+    ###
+    """
+
+    sys_prompt = f"""
+    Write a reply to the customer about what to do. Use the policy data and the customer's ticket.
+
+    Policy data:
+    ###
+    {policy}
+    ###
+    """
+
+    return ask(prompt, system=sys_prompt)
+
+#Policy
 with open("../Resources/brightline/damage_and_theft.txt") as file:
-    policy_data = file.read()
+    damage_policy = file.read()
 
-prompt_s2 = f"""
-Ticket:
-###
-{customer_messages[5]}
-###
-"""
+result_5 = chain(customer_messages[5], damage_policy)
 
-sys_prompt_s2 = f"""
-Write a reply to the customer about what to do. Use the policy data and the customer's ticket.
+print(f'Task 5 result: {result_5}')
 
-Policy data:
-###
-{policy_data}
-###
-"""
-
-result_s2 = ask(prompt_s2, system=sys_prompt_s2)
-
-#Print of the second result.
-print(f'Result of step 2:\n{result_s2}')
-#It indeed mentions about recommending that you report it ideally within 24 hours,
-#and that he will need to pay "the applicable deductible amount, which in this case is 200 euro." 
+#-----
 
 #6
 sys_prompt_6 = f"""
@@ -141,26 +146,20 @@ if not, write out a one-sentence claim for each non-compliance.
 
 Policy data:
 ###
-{policy_data}
+{damage_policy}
 ###
 """
 
 #Result
-print(ask(result_s2, sys_prompt_6))
+print(ask(result_5, sys_prompt_6))
 #OK
 
 #7
-#Change the tone. 
-#Turn the reply into 
-#a) - formal letter. print len(). - we check the length ourselves, because the models can get it wrong easily.
-#b) - text msg: <= 160 chars. print len().
-
-#Before we even test the length on any of these, we must 
 
 #a)
 sys_formal = "Turn the reply into a formal letter."
 
-res_formal = ask(result_s2, system=sys_formal)
+res_formal = ask(result_5, system=sys_formal)
 
 print(f'{res_formal}\n{len(res_formal)}')
 #Length of result: 2116
@@ -168,7 +167,7 @@ print(f'{res_formal}\n{len(res_formal)}')
 #b)
 sys_160 = "Turn the reply into a text message. Your answer should not be longer than 160 characters."
 
-res_160 = ask(result_s2, system=sys_160)
+res_160 = ask(result_5, system=sys_160)
 
 print(f'{res_160}\n{len(res_160)}')
 #Length of result: 110
