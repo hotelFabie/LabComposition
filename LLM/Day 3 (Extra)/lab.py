@@ -1,3 +1,4 @@
+import json
 from pathlib import Path
 import ollama
 
@@ -16,6 +17,8 @@ def ask(prompt, system=None, temperature=0.7):
 
 #Want to emphasize the type hints this time. 
 
+#-----
+
 #1 
 def summarise(text : str) -> None:
     print(ask(text, system="Summarize the customer's message into one concrete sentence."))
@@ -28,10 +31,30 @@ customer_messages : list[str] = customer_messages_raw.split("---")
 for message in customer_messages:
     summarise(message)
 
+#-----
+
 #2
 
-#3
+def jsonify(text : str):
+    return ollama.chat(model=MODEL, format="json", messages=[
+        {"role" : "system", "content" : "Extract the customer's name, the bike type and the problem."}, 
+        {"role" : "user", "content" : text}
+    ])
 
+#Store the JSON data.
+data = json.loads(jsonify(customer_messages[0]).message.content)
+
+print(data)
+
+#Result:
+#{"Customer's Name": 'Laura', 'Bike Type': 'E-bike', 'Problem': 'Battery died after 10 km'}
+
+#-----
+
+#3
+#Pydantic schema
+#Make a class called: Ticket(BaseModel) with:
+#All the mentioned attributes, which I will add successively.
 
 #4
 
