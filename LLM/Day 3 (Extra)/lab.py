@@ -102,6 +102,46 @@ print(validate_ticket(customer_messages[0]))
 
 #5
 
+#Step 1: 
+#[Pre-context]
+ticket = None
+
+#We can most likely make a ticket based on the BaseModel that we had created before.
+#We have our function validate_ticket(), which will return a Ticket. The second step is not a validation point, so we must use try this.
+#The thing is that, the prompt is supposed to make the Ticket.
+
+#Do you chain prompts within each other? As in, you write it out just like that? Probably not.
+#The second step is definitely easier to write, because then we have the main thing we want to send, and so we basically reverse write this.
+
+#Step 2:
+with open("../Resources/brightline/damage_and_theft.txt") as file:
+    policy_data = file.read()
+
+second_prompt = f"""
+Whatever we want to happen. This is from our perspective, so write it like a request.
+
+Policy data, and the ticket:
+###
+{policy_data, ticket}
+###
+"""
+
+second_system_prompt = "Write a reply to the customer about what to do. Use the policy data and the customer's ticket to give an answer."
+
+second_response = ask(second_prompt, system=second_system_prompt)
+
+#Print of the second result.
+print(f'Result of step 2:\n{second_response.message.content}')
+
+#-----
+
+#Thing for inspiration
+    # if system:
+    #     messages.append({"role": "system", "content": system})
+    # messages.append({"role": "user", "content": prompt})
+
+    # response = ollama.chat(model=MODEL, messages=messages, options={"temperature": temperature})
+    # return response.message.content
 
 #6
 
