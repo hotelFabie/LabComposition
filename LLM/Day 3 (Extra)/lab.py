@@ -101,23 +101,16 @@ print(validate_ticket(customer_messages[0]))
 #Result: category='booking' urgency=5 customer_name='Laura' summary='E-bike battery died after 10 km, stuck at the beach'
 
 #5
+#We already have a step from the previous exercise.
+#So it seems redundant to just rewrite it, when there basically already is a prompt which produces what we want.
 
-#Step 1: 
-#[Pre-context]
-ticket = None
-
-#We can most likely make a ticket based on the BaseModel that we had created before.
-#We have our function validate_ticket(), which will return a Ticket. The second step is not a validation point, so we must use try this.
-#The thing is that, the prompt is supposed to make the Ticket.
-
-#Do you chain prompts within each other? As in, you write it out just like that? Probably not.
-#The second step is definitely easier to write, because then we have the main thing we want to send, and so we basically reverse write this.
+ticket = validate_ticket(customer_messages[5])
 
 #Step 2:
 with open("../Resources/brightline/damage_and_theft.txt") as file:
     policy_data = file.read()
 
-second_prompt = f"""
+prompt_s2 = f"""
 Whatever we want to happen. This is from our perspective, so write it like a request.
 
 Policy data, and the ticket:
@@ -126,25 +119,16 @@ Policy data, and the ticket:
 ###
 """
 
-second_system_prompt = "Write a reply to the customer about what to do. Use the policy data and the customer's ticket to give an answer."
+sys_prompt_s2 = "Write a reply to the customer about what to do. Use the policy data and the customer's ticket to give an answer."
 
-second_response = ask(second_prompt, system=second_system_prompt)
+result_s2 = ask(prompt_s2, system=sys_prompt_s2) #<-- Oh, this will not work like we wish it to.
 
 #Print of the second result.
-print(f'Result of step 2:\n{second_response.message.content}')
-
-#-----
-
-#Thing for inspiration
-    # if system:
-    #     messages.append({"role": "system", "content": system})
-    # messages.append({"role": "user", "content": prompt})
-
-    # response = ollama.chat(model=MODEL, messages=messages, options={"temperature": temperature})
-    # return response.message.content
+print(f'Result of step 2:\n{result_s2}')
+#It indeed mentions about recommedning that you report it ideally within 24 hours,
+#and that he will need to pay "the applicable deductible amount, which in this case is 200 euro." 
 
 #6
-
 
 #7
 
