@@ -1,9 +1,11 @@
 import json
-from pathlib import Path
 import ollama
+from pathlib import Path
+from pydantic import BaseModel, Field
+from typing import Literal
 
 MODEL = "llama3.2"
-DATA = Path(__file__).parent #ここから見ましょうから
+#DATA = Path(__file__).parent #ここから見ましょうから
 
 #どこでも使っている
 def ask(prompt, system=None, temperature=0.7):
@@ -52,9 +54,20 @@ print(data)
 #-----
 
 #3
-#Pydantic schema
-#Make a class called: Ticket(BaseModel) with:
-#All the mentioned attributes, which I will add successively.
+class Ticket(BaseModel):
+    category : Literal["booking", "repair", "complaint", "damage", "other"]
+    urgency : int # 1-5
+    customer_name : str | None
+    summary : str
+
+#Specify for the system role: Mentioning what range to use, and what to consider. 
+for idx, message in enumerate(customer_messages, start=1):
+    response = ollama.chat(model=MODEL, format=Ticket.model_json_schema(), messages=[{"role" : "user", "content" : message}])
+    ticket = Ticket.model_validate_json(response.message.content) 
+    print(f"{idx}> : {ticket}")
+
+#
+
 
 #4
 
