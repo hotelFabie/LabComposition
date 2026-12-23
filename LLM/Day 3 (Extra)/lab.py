@@ -4,6 +4,8 @@ from pathlib import Path
 from pydantic import BaseModel, Field
 from typing import Literal
 
+import pydantic
+
 MODEL = "llama3.2"
 #DATA = Path(__file__).parent #ここから見ましょうから
 
@@ -22,21 +24,26 @@ def ask(prompt, system=None, temperature=0.7):
 #-----
 
 #1 
+"""
 def summarise(text : str) -> None:
     print(ask(text, system="Summarize the customer's message into one concrete sentence."))
+"""
 
 with open(f'../Resources/brightline/customer_messages.txt') as file:
     customer_messages_raw = file.read()
 
 customer_messages : list[str] = customer_messages_raw.split("---")
 
+"""
 for message in customer_messages:
     summarise(message)
+"""
 
 #-----
 
 #2
 
+"""
 def jsonify(text : str):
     return ollama.chat(model=MODEL, format="json", messages=[
         {"role" : "system", "content" : "Extract the customer's name, the bike type and the problem."}, 
@@ -47,6 +54,7 @@ def jsonify(text : str):
 data = json.loads(jsonify(customer_messages[0]).message.content)
 
 print(data)
+"""
 
 #Result:
 #{"Customer's Name": 'Laura', 'Bike Type': 'E-bike', 'Problem': 'Battery died after 10 km'}
@@ -60,6 +68,7 @@ class Ticket(BaseModel):
     customer_name : str | None
     summary : str
 
+"""
 #Specify for the system role: Mentioning what range to use, and what to consider. 
 for idx, message in enumerate(customer_messages, start=1):
     response = ollama.chat(model=MODEL, format=Ticket.model_json_schema(), messages=[
@@ -69,9 +78,27 @@ for idx, message in enumerate(customer_messages, start=1):
     ticket = Ticket.model_validate_json(response.message.content) 
     print(f"{idx}> : {ticket}")
 #Laura's entry has urgency 5, and is the only one with that level. Most messages get the urgency level 2.
+"""
 
 #4
+#Basically, we rewrite what we did, but just apply the try/except cases.
+#Also rewritten as a function, because there seems to an expectation that this is to return something.
 
+def validate_ticket(message : str) -> Ticket | None:
+    for _ in range(2):
+        response = ollama.chat(model=MODEL, format=Ticket.model_json_schema(), messages=[
+            {"role" : "user", "content" : message},
+            {"role" : "system", "content" : "When you convert the message, make sure the urgency is between the range of 1-5."}]
+        )
+        try:
+            return Ticket.model_validate_json(response.message.content) 
+        except pydantic.ValidationError:
+            continue
+    return None
+
+#Test:
+print(validate_ticket(customer_messages[0]))
+#Result: category='booking' urgency=5 customer_name='Laura' summary='E-bike battery died after 10 km, stuck at the beach'
 
 #5
 
