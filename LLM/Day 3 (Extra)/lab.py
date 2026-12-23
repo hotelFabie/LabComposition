@@ -119,6 +119,7 @@ def chain(message, policy):
 
     sys_prompt = f"""
     Write a reply to the customer about what to do. Use the policy data and the customer's ticket.
+    Do not guess when you use the policy data.
 
     Policy data:
     ###
