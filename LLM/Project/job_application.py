@@ -44,8 +44,9 @@ def extract_job(text) -> JobAd:
     #Trying twice before shutdown.
     for i in range(2):
         try:
-            JobAd.model_validate_json(response.message.content)
+            job_ad = JobAd.model_validate_json(response.message.content)
             print("JobAd created.")
+            return job_ad
 
         except ValidationError:
             if i == 1:
