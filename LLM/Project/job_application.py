@@ -64,3 +64,45 @@ for filename in os.listdir("job_ads"):
 
         job = extract_job(text)
         jobs.append(job)
+
+#-----3-----
+
+import pandas as pd
+
+labels = pd.read_csv("job_labels.csv")
+print(labels.head()) #Overview
+
+#----- ----- -----
+
+#Write code that compares each JobAd with your labels, is the level right, the remote right, and how many of the must-have skills did the model find?
+#Print a score for each ad, and a total. 
+
+# prompt_v0 = 
+
+# prompt_v1 = 
+
+# prompt_v2 = 
+
+# prompt_v3 = 
+
+#https://stackoverflow.com/questions/1388818/how-can-i-compare-two-lists-in-python-and-return-matches
+def evaluate(job, label) -> float:
+    score = 0
+
+    if job.level.lower() == label['level'].lower():
+        score += 1
+
+    if job.remote.lower() == label['remote'].lower():
+            score += 1
+
+    #denominator = len()
+
+    actual_skills = {skill.strip().lower() for skill in label["must_have"].split(";")}
+
+    found_skills = {skill.strip().lower() for skill in job.must_have}
+
+    score += (len(actual_skills & found_skills) / len(actual_skills))
+
+    return score
+
+#Must be applied on all

@@ -1,4 +1,4 @@
-file,title,level,remote,must_have, salary, deadline
+file,title,level,remote,must_have,salary,deadline
 01_greenleaf_junior_python.txt,Junior Python Developer,junior,hybrid,Python;SQL;Git,unknown,31 January
 02_lumen_data_analyst.txt,Data Analyst,unknown,remote,SQL;Excel;Power BI;Python or R,3800-4300 euro,unknown
 03_cobalt_senior_backend.txt,Senior Backend Engineer,senior,on-site,Java or Go;microservices;Kubernetes;security in financial systems,unknown,unknown
