@@ -13,7 +13,7 @@ MODEL = "llama3.2"
 
 path = Path(__file__).parent 
 
-jobs : list[JobAd] = []
+jobs : dict[str, JobAd] = {}
 
 #Job ad schema
 class JobAd(BaseModel):
@@ -63,7 +63,7 @@ for filename in os.listdir("job_ads"):
             text = file.read()
 
         job = extract_job(text)
-        jobs.append(job)
+        jobs[filename] = job
 
 #-----3-----
 
@@ -73,17 +73,6 @@ labels = pd.read_csv("job_labels.csv")
 print(labels.head()) #Overview
 
 #----- ----- -----
-
-#Write code that compares each JobAd with your labels, is the level right, the remote right, and how many of the must-have skills did the model find?
-#Print a score for each ad, and a total. 
-
-# prompt_v0 = 
-
-# prompt_v1 = 
-
-# prompt_v2 = 
-
-# prompt_v3 = 
 
 #https://stackoverflow.com/questions/1388818/how-can-i-compare-two-lists-in-python-and-return-matches
 def evaluate(job, label) -> float:
@@ -95,8 +84,6 @@ def evaluate(job, label) -> float:
     if job.remote.lower() == label['remote'].lower():
             score += 1
 
-    #denominator = len()
-
     actual_skills = {skill.strip().lower() for skill in label["must_have"].split(";")}
 
     found_skills = {skill.strip().lower() for skill in job.must_have}
@@ -105,4 +92,21 @@ def evaluate(job, label) -> float:
 
     return score
 
-#Must be applied on all
+
+def evaluate_all(jobs, labels) -> float:
+    total_score = 0
+
+    for file, job in jobs.items():
+        label = labels.loc[labels['file'] == file].iloc[0] #Just going to be 1 regardless.
+
+        score = evaluate(job, label)
+
+        print(f"file: {file}: {round(score,1)} / 3.0")
+
+        total_score += score
+
+    print(f"total: {round(total_score,1)} / 30.0")
+
+    return total_score
+
+evaluate_all(jobs, labels)
