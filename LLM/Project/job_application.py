@@ -115,8 +115,49 @@ def evaluate_all(jobs, labels) -> float:
 
 evaluate_all(jobs, labels)
 
-#v1
+#v1 - rule for unknown values
+v1_prompt = base_prompt + f"""
 
-#v2
+Rules for unknown values:
+- Mark with 'unknown' if the job level is not explicitly specified.
+- Mark with 'unknown' if the remote description is not mentioned.
+"""
 
-#v3
+#v2 - rule for must haves
+v2_prompt = v1_prompt + f"""
+
+Rule for must_have:
+- These skills must have been mentioned as required by the advertisement.
+- If a skill is mentioned as a plus, it it is not a must_have. 
+"""
+
+#v3 - few shot examples
+v3_prompt = v2_prompt + f"""
+
+Example 1:
+
+Job advertisement:
+"We are looking for a Junior Python Developer.
+Python and SQL are required. Experience with Azure
+is only a positive. The position is fully remote."
+
+Expected extraction:
+- level: junior
+- remote: remote
+- must_have: ["Python", "SQL"]
+- nice_to_have: ["AWS"]
+
+Example 2:
+
+Job advertisement:
+"We are looking for a Senior Backend Developer, 
+with required 6+ years experience of TypeScript, Node.js and React.
+We expect you to know how to work with Redis, and it is a plus if you have worked with GraphQL.
+You work only on-sight.
+
+Expected extraction:
+- level: expert
+- remote: on-site
+- must_have: ["TypeScript", "Node.js", "React"]
+- nice_to_have : ["GraphQL"]
+"""
