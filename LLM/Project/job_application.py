@@ -26,12 +26,16 @@ class JobAd(BaseModel):
     salary : str | None
     deadline : str | None
 
-def extract_job(text) -> JobAd:
+base_prompt =  f"""
+Extract job information in a way that conforms to the given model schema.
+Do not make up any information.
+"""
+
+def extract_job(text, prompt) -> JobAd:
 
     #システムかユーザーの視点から？
-    prompt = f"""
-    Extract job information in a way that conforms to the given model schema.
-    Do not make up any information.
+    full_prompt = f"""
+    {prompt}
 
     Job ad data:
     ###
@@ -62,7 +66,7 @@ for filename in os.listdir("job_ads"):
         with open(f'job_ads/{filename}') as file:
             text = file.read()
 
-        job = extract_job(text)
+        job = extract_job(text, base_prompt)
         jobs[filename] = job
 
 #-----3-----
@@ -110,3 +114,9 @@ def evaluate_all(jobs, labels) -> float:
     return total_score
 
 evaluate_all(jobs, labels)
+
+#v1
+
+#v2
+
+#v3
