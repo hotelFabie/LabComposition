@@ -382,7 +382,12 @@ class SkillMatch(BaseModel):
 class SkillMatches(BaseModel):
     matches : list[SkillMatch]
 
+#    - Never include skills that are a plus, nice to have or advantageous.
+
 def match(job : JobAd, cv_text) -> list[SkillMatch]:
+    if not job.must_have:
+        return []
+    
     prompt = f"""
     Evaluate how well CV matches required skills for job.
 
@@ -393,7 +398,6 @@ def match(job : JobAd, cv_text) -> list[SkillMatch]:
 
     Matching rules:
     - Never assume skills in CV because of education or job title.
-    - Only use information explicitly given in CV.
     - Evaluate matching skill individually.   
 
     Required:
@@ -477,7 +481,7 @@ def rank_jobs_to_cv(jobs, cv_text):
     return rankings
 
 #Manual check is quite tedious.
-
+#What I at least do not think is that 09 should any high scoring, since it is so vague.
 
 #Ranking presented.
 for filename in os.listdir("cvs"):
