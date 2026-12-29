@@ -374,6 +374,46 @@ print(profiles)
 
 #-----6-----
 
+class SkillMatch(BaseModel):
+    skill : str
+    met : bool
+    evidence : str
+
+class SkillMatches(BaseModel):
+    matches : list[SkillMatch]
+
+def match(job : JobAd, cv_text) -> SkillMatches:
+    prompt = f"""
+    You are checking 
+    radda upp alla stegen. =]
+
+    Required:
+    ###
+    {job.must_have}
+    ###
+
+    CV:
+    ###
+    {cv_text}
+    ###
+
+    Return a result for every must-have skill.
+    """
+
+    response = ollama.chat(
+        model=MODEL,
+        format=SkillMatches.model_json_schema(),
+        messages={"role" : "user", "content" : prompt},
+        options={"temperature": 0}
+    )
+
+    result = SkillMatches.model_json_validate(response.message.content)
+
+    return result.matches
+
+#MANUAL CHECK WIP
+#IF ... NOT IN the given CV_TEXT:
+# met = false 
 
 #-----7-----
 
