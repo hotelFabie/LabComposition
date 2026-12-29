@@ -397,6 +397,8 @@ def match(job : JobAd, cv_text) -> list[SkillMatch]:
     3. If met is False, evidence must be empty string.
 
     Matching rules:
+    - Only compare with skills in the job ad. 
+    - Never include skills exclusive to CV.
     - Never assume skills in CV because of education or job title.
     - Evaluate matching skill individually.   
 
@@ -416,7 +418,7 @@ def match(job : JobAd, cv_text) -> list[SkillMatch]:
     response = ollama.chat(
         model=MODEL,
         format=SkillMatches.model_json_schema(),
-        messages=[{"role" : "user", "content" : prompt}],
+        messages=[{"role" : "system", "content" : prompt}],
         options={"temperature": 0}
     )
 
