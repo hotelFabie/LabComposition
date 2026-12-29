@@ -179,6 +179,7 @@ def evaluate_all(jobs, labels) -> float:
 
     return total_score
 
+#Alternatives, depending on what I want to test:
 #for ver, prompt in list(prompts.items():
 #list(prompts.items())[-1]
 
@@ -290,7 +291,86 @@ print(find_inventions(jobs, ad_texts))
 ##############
 
 #-----5-----
+class Experience(BaseModel):
+    role : str
+    place : str
+    years: str #alt. start and end year with numerical datatype, or this as a list/tuple with two values.
 
+class Profile(BaseModel):
+    name : str
+    skills : list[str]
+    experience : Experience
+    education : str
+
+#-----
+
+# base_prompt =  f"""
+# Extract job information conforming to given model schema.
+# Do not make up any information.
+# """
+
+# def extract_job(text, prompt) -> JobAd:
+
+#     #システムかユーザーの視点から？
+#     full_prompt = f"""
+#     {prompt}
+
+#     Job ad data:
+#     ###
+#     {text}
+#     ###
+#     """
+
+#     response = ollama.chat(model=MODEL, format=JobAd.model_json_schema(), messages=[{"role" : "user", "content" : full_prompt}], options={"temperature": 0})
+
+#     #Trying twice before shutdown.
+#     for i in range(2):
+#         try:
+#             job_ad = JobAd.model_validate_json(response.message.content)
+#             print("JobAd created.")
+#             return job_ad
+
+#         except ValidationError:
+#             if i == 1:
+#                 raise ValidationError
+
+#Using same structure like previous extract method.
+def extract_profile(text):
+    prompt = f"""
+    Extract job profile conforming to given model schema.
+    Do not make up any information.
+    
+    CV text:
+    ###
+    {text}
+    ###
+    """
+
+    response = ollama.chat(model=MODEL, format=Profile.model_json_schema(), messages=[{"role" : "user", "content" : prompt}], options={"temperature" : 0})
+
+    for i in range(2):
+        try:
+            profile = Profile.model_validate_json(response.message.content)
+            print("Profile created.")
+            return profile
+
+        except ValidationError:
+            if i == 1:
+                raise ValidationError
+
+#Running method on available CVs.
+profiles : dict[str, Profile] = {}
+
+for filename in os.listdir("cvs"):
+    if filename.endswith(".txt"):
+        with open(f'cvs/{filename}') as file:
+            text = file.read()
+
+        profile = extract_profile(text)
+        profiles[filename] = profile
+
+#Proof
+print(profiles)
 
 #-----6-----
 
