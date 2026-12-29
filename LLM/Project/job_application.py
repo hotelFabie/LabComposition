@@ -382,7 +382,7 @@ class SkillMatch(BaseModel):
 class SkillMatches(BaseModel):
     matches : list[SkillMatch]
 
-def match(job : JobAd, cv_text) -> SkillMatches:
+def match(job : JobAd, cv_text) -> list[SkillMatch]:
     prompt = f"""
     Evaluate how well CV matches required skills for job.
 
@@ -412,13 +412,13 @@ def match(job : JobAd, cv_text) -> SkillMatches:
     response = ollama.chat(
         model=MODEL,
         format=SkillMatches.model_json_schema(),
-        messages={"role" : "user", "content" : prompt},
+        messages=[{"role" : "user", "content" : prompt}],
         options={"temperature": 0}
     )
 
     #Possible that a redundancy check here would be needed as well, but it is not of highest priority 
     #unless we want to be consistent.
-    result = SkillMatches.model_json_validate(response.message.content)
+    result = SkillMatches.model_validate_json(response.message.content)
 
     matches_checked = []
 
@@ -432,7 +432,19 @@ def match(job : JobAd, cv_text) -> SkillMatches:
 
     return matches_checked
 
-#Check on the CVs:
+#Test with sample job:
+job = jobs["01_greenleaf_junior_python.txt"]
+
+profiles : dict[str, Profile] = {}
+
+for filename in os.listdir("cvs"):
+    if filename.endswith(".txt"):
+        with open(f'cvs/{filename}') as file:
+            cv_text = file.read()
+
+        matches = match(job, cv_text)
+        print(matches) 
 
 #-----7-----
-
+#スコア計算はここではやろうとする。
+#パーセント的
