@@ -443,7 +443,9 @@ for filename in os.listdir("cvs"):
             cv_text = file.read()
 
         matches = match(job, cv_text)
-        print(matches) 
+
+        for match_n in matches:
+            print(f'{filename}: {match_n}')
 
 #-----7-----
 #スコア計算はここではやろうとする。
