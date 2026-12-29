@@ -179,25 +179,27 @@ def evaluate_all(jobs, labels) -> float:
 
     return total_score
 
-#OMITTED FOR NOW WHILE TESTING 4, SO WE DO NOT RUN THE SAME THING OVER AND OVER =P... HMM...
+#for ver, prompt in list(prompts.items():
+#list(prompts.items())[-1]
 
 #Iterate through every part in the job_ads folder.
 #https://stackoverflow.com/questions/10377998/how-can-i-iterate-over-files-in-a-given-directory
-for ver, prompt in prompts.items():
-    print(f"currently: {ver}")
 
-    jobs : dict[str, JobAd] = {}
-    
-    for filename in os.listdir("job_ads"):
-        if filename.endswith(".txt"):
-            with open(f'job_ads/{filename}') as file:
-                text = file.read()
+# for ver, prompt in prompts.items():
+#     print(f"currently: {ver}")
 
-            job = extract_job(text, prompt)
-            jobs[filename] = job
+#     jobs : dict[str, JobAd] = {}
 
-    total_score = evaluate_all(jobs, labels)
-    print(f'total score: {total_score}')
+#     for filename in os.listdir("job_ads"):
+#         if filename.endswith(".txt"):
+#             with open(f'job_ads/{filename}') as file:
+#                 text = file.read()
+
+#             job = extract_job(text, prompt)
+#             jobs[filename] = job
+
+#     total_score = evaluate_all(jobs, labels)
+#     print(f'total score: {total_score}')
 
 #Explanation:
 #Providing instructions that are prone to draw conclusions that information is missing will perform negatively, because
@@ -207,7 +209,7 @@ for ver, prompt in prompts.items():
 
 #-----4-----
 
-def find_inventions(jobs, ad_texts) -> dict[str, int]:
+def find_inventions(jobs, ad_texts) -> dict[str, int | str]:
     fake_salaries = []
     fake_deadlines = []
     fake_skills = []
@@ -216,17 +218,23 @@ def find_inventions(jobs, ad_texts) -> dict[str, int]:
         ad_text = ad_texts[file].lower()
 
         #check for invented salary
-        if job.salary.lower() not in ad_text:
-            fake_salaries.append(filename)
+        if job.salary is not None and job.salary.lower() not in ad_text:
+            fake_salaries.append((file, job.salary))
 
         #check for invented deadline
-        if job.deadline.lower() not in ad_text:
-            fake_deadlines.append(filename)
+        if job.deadline is not None and job.deadline.lower() not in ad_text:
+            fake_deadlines.append((file, job.deadline))
 
         #check for invented skills
-        for skill in job.must_have.lower():
-            if skill not in ad_text:
-                fake_skills.append((filename, skill))
+        for skill in job.must_have:
+            if skill.lower() not in ad_text:
+                
+                fake_skills.append((file, skill))
+
+    print("salaries:", fake_salaries)
+    print("deadlines:", fake_deadlines)
+    print("skills:", fake_skills)
+
 
     return {
         "salaries" : len(fake_salaries),
@@ -241,7 +249,41 @@ for filename in os.listdir("job_ads"):
         with open(f'job_ads/{filename}') as file:
             ad_texts[filename] = file.read()
 
-find_inventions(jobs, ad_texts)
+#UNCOMMENT LATER
+# print(find_inventions(jobs, ad_texts))
+
+#Technically, it is not incorrect to insert "unknown" into the deadline and salary entries, as it presumes this to be the right thing to do when something is missing.
+#It should be able to conform to the schema we have provided, so we need to make sure it makes all of these none.
+#The only "issue" we really have now is that it translates "inglés" to "English", does not find it and gives us the idea that info is missing, when its just an issue
+#about it translating the skill; they mean the same thing.
+
+prompt_imp = v3_prompt + """
+Salaries:
+- If salary information is not specified, return null.
+- Do NOT use the string "unknown" for salary.
+- Format large numbers with spaces as thousands separators.
+
+Deadlines:
+- If deadline application is not specified, return null.
+- Never return string "unknown" for deadline.
+- Never translate or rephrase dates.
+
+Skills:
+- Keep the skill in the original language.
+- Never translate a skill into another language.
+"""
+
+jobs : dict[str, JobAd] = {}
+
+for filename in os.listdir("job_ads"):
+    if filename.endswith(".txt"):
+        with open(f'job_ads/{filename}') as file:
+            text = file.read()
+
+        job = extract_job(text, prompt_imp)
+        jobs[filename] = job
+
+print(find_inventions(jobs, ad_texts))
 
 ##############
 #   PART 2   #
