@@ -444,9 +444,70 @@ for filename in os.listdir("cvs"):
 
         matches = match(job, cv_text)
 
-        for match_n in matches:
-            print(f'{filename}: {match_n}')
+        for item in matches:
+            print(f'{filename}: {item}')
 
 #-----7-----
-#スコア計算はここではやろうとする。
-#パーセント的
+
+def get_match_score(matches : list[SkillMatch]) -> float:
+    #馬鹿馬鹿しい間違いを捕まえましょう (笑)
+    if not matches: return 0
+
+    nominator = sum(1 for item in matches if item.met)
+    denominator = len(matches) * 100
+    
+    return nominator / denominator * 100 
+
+def rank_jobs_to_cv(jobs, cv_text):
+    rankings = []
+
+    for filename, job in jobs.items():
+        matches = match(job, cv_text)
+
+        score = get_match_score(matches)
+
+        rankings.append({
+            "filename" : filename,
+            "score" : score,
+            "matches" : matches
+        })
+
+    rankings.sort(key=lambda item: item["score"], reverse=True)
+
+    return rankings
+
+#Manual check is quite tedious.
+
+
+#Ranking presented.
+for filename in os.listdir("cvs"):
+    if filename.endswith(".txt"):
+        with open(f'cvs/{filename}') as file:
+            cv_text = file.read()
+
+    rankings = rank_jobs_to_cv(jobs, cv_text)
+
+    #Part for formatted output.
+    print(f'[{filename}]')
+    for pos, result in enumerate(rankings[0:3], start=1):
+        print(f"[{pos}] {result['filename']} : {round(result['score'], 3)}]")
+        for item in result['matches']:
+            if item.met:
+                print(f'{item.skill}: met')
+            else:
+                print(f'{item.skill}: not met')
+    print("\n")
+
+##############
+#   PART 3   #
+##############
+
+#-----8-----
+
+
+#-----9-----
+
+
+#-----10-----
+
+#-----11-----
