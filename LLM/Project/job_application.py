@@ -384,8 +384,17 @@ class SkillMatches(BaseModel):
 
 def match(job : JobAd, cv_text) -> SkillMatches:
     prompt = f"""
-    You are checking 
-    radda upp alla stegen. =]
+    Evaluate how well CV matches required skills for job.
+
+    Steps for skill evaluation:
+    1. Decide whether CV provides given skill.
+    2. If met is True, provide an exact quote as evidence.
+    3. If met is False, evidence must be empty string.
+
+    Matching rules:
+    - Never assume skills in CV because of education or job title.
+    - Only use information explicitly given in CV.
+    - Evaluate matching skill individually.   
 
     Required:
     ###
@@ -407,13 +416,23 @@ def match(job : JobAd, cv_text) -> SkillMatches:
         options={"temperature": 0}
     )
 
+    #Possible that a redundancy check here would be needed as well, but it is not of highest priority 
+    #unless we want to be consistent.
     result = SkillMatches.model_json_validate(response.message.content)
 
-    return result.matches
+    matches_checked = []
 
-#MANUAL CHECK WIP
-#IF ... NOT IN the given CV_TEXT:
-# met = false 
+    #元々、ここにはresult.matchesは使われそう。だから、それを繰り返して:
+    for match in result.matches:
+        if match.met and match.evidence not in cv_text:
+            match.met = False
+            match.evidence =  ""
+
+        matches_checked.append(match)
+
+    return matches_checked
+
+#Check on the CVs:
 
 #-----7-----
 
