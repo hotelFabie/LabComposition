@@ -4,6 +4,11 @@ from pathlib import Path
 from pydantic import BaseModel, ValidationError
 from typing import Literal
 
+##############
+#   PART 1   #
+##############
+
+
 #-----1-----
 #Not specified how this was to be read, so I just changed in the .csv file directly.
 
@@ -174,6 +179,8 @@ def evaluate_all(jobs, labels) -> float:
 
     return total_score
 
+#OMITTED FOR NOW WHILE TESTING 4, SO WE DO NOT RUN THE SAME THING OVER AND OVER =P... HMM...
+
 #Iterate through every part in the job_ads folder.
 #https://stackoverflow.com/questions/10377998/how-can-i-iterate-over-files-in-a-given-directory
 for ver, prompt in prompts.items():
@@ -199,6 +206,52 @@ for ver, prompt in prompts.items():
 #and therefore they will less likely remove important information when they know better what the result should look like.
 
 #-----4-----
-#Many ads have no salary or deadline, and Tech Ninja ad (indeed) has no actual requirements.
-#Count how often the model invent a salary, deadline or skill that isn't in the ad.
-#Add a code check: Every must-have should appear 
+
+def find_inventions(jobs, ad_texts) -> dict[str, int]:
+    fake_salaries = []
+    fake_deadlines = []
+    fake_skills = []
+
+    for file, job in jobs.items():
+        ad_text = ad_texts[file].lower()
+
+        #check for invented salary
+        if job.salary.lower() not in ad_text:
+            fake_salaries.append(filename)
+
+        #check for invented deadline
+        if job.deadline.lower() not in ad_text:
+            fake_deadlines.append(filename)
+
+        #check for invented skills
+        for skill in job.must_have.lower():
+            if skill not in ad_text:
+                fake_skills.append((filename, skill))
+
+    return {
+        "salaries" : len(fake_salaries),
+        "deadlines" : len(fake_deadlines),
+        "skills" : len(fake_skills) 
+    }
+
+ad_texts = {}
+
+for filename in os.listdir("job_ads"):
+    if filename.endswith(".txt"):
+        with open(f'job_ads/{filename}') as file:
+            ad_texts[filename] = file.read()
+
+find_inventions(jobs, ad_texts)
+
+##############
+#   PART 2   #
+##############
+
+#-----5-----
+
+
+#-----6-----
+
+
+#-----7-----
+
