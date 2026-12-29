@@ -26,8 +26,10 @@ class JobAd(BaseModel):
     salary : str | None
     deadline : str | None
 
+#-----3-----
+
 base_prompt =  f"""
-Extract job information in a way that conforms to the given model schema.
+Extract job information conforming to given model schema.
 Do not make up any information.
 """
 
@@ -35,17 +37,20 @@ Do not make up any information.
 v1_prompt = base_prompt + f"""
 
 Rules for unknown values:
-- Mark with 'unknown' if the job level is not explicitly specified.
-- Mark with 'unknown' if the remote description is not mentioned.
+- Use 'unknown' only if job level is not specified.
+- Use 'unknown' only if work location is not specified.
 """
+# - Never guess based on company or job title.
+# remote arrangement
 
-#v2 - rule for must haves
+#v2 - rule for skills (only considering must_have limits its scope of consideration.)
 v2_prompt = v1_prompt + f"""
 
-Rule for must_have:
-- These skills must have been mentioned as required by the advertisement.
-- If a skill is mentioned as a plus, it it is not a must_have. 
+Rules for skills:
+- must_have: Skills required by employer.
+- nice_to_have: Skills that are plus, preferred, beneficial, advantageous. 
 """
+#- General responsibilities are not skills.
 
 #v3 - few shot examples
 v3_prompt = v2_prompt + f"""
@@ -116,14 +121,6 @@ def extract_job(text, prompt) -> JobAd:
             if i == 1:
                 raise ValidationError
 
-#試してみる:
-#https://stackoverflow.com/questions/10377998/how-can-i-iterate-over-files-in-a-given-directory
-
-
-
-
-#----- ----- -----
-
 #https://stackoverflow.com/questions/1388818/how-can-i-compare-two-lists-in-python-and-return-matches
 def evaluate(job, label) -> float:
     score = 0
@@ -178,7 +175,7 @@ def evaluate_all(jobs, labels) -> float:
     return total_score
 
 #Iterate through every part in the job_ads folder.
-
+#https://stackoverflow.com/questions/10377998/how-can-i-iterate-over-files-in-a-given-directory
 for ver, prompt in prompts.items():
     print(f"currently: {ver}")
 
@@ -194,9 +191,14 @@ for ver, prompt in prompts.items():
 
     total_score = evaluate_all(jobs, labels)
     print(f'total score: {total_score}')
-#-----3-----
 
+#Explanation:
+#Providing instructions that are prone to draw conclusions that information is missing will perform negatively, because
+#we aren't providing a complementary instruction about the known values.
+#These limitations work better in tandem with the few-shot examples, because they work as a guideline for what is expected as a final result,
+#and therefore they will less likely remove important information when they know better what the result should look like.
 
-#----- ----- -----
-
-#MOVING UP ALL PROMPTS TO MAKE THIS MORE SWIFT IN EXECUTION.
+#-----4-----
+#Many ads have no salary or deadline, and Tech Ninja ad (indeed) has no actual requirements.
+#Count how often the model invent a salary, deadline or skill that isn't in the ad.
+#Add a code check: Every must-have should appear 
