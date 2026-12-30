@@ -532,10 +532,12 @@ def create_cover_letter(job_ad, cv_text, match_results):
     
     FORMAT:
     - Write a complete cover letter.
+    - Write cover letter with same language used in job advertisement.
+    Example: If job advertisement is written in Spanish, write cover letter in Spanish too.
     - Use at most 200 words.
-    - Write in same language as advertisement.
     - Mention two or three matching skills with evidence.
 
+    
     EXAMPLES:
     If matching skill is Python and CV says
     "Developed Python scripts to automate data processing.",
@@ -548,6 +550,7 @@ def create_cover_letter(job_ad, cv_text, match_results):
     - Never invent experience, education or numbers.
     - Never exaggarate applicant's skills.
     - Write no longer than 200 words.
+    - Never translate into another language because it is mentioned in job advertisement.
     """
 
     #,,,,,
@@ -603,8 +606,14 @@ for filename in os.listdir("cvs"):
 
 
 #-----9-----
+#modela checa, second prompt lists every claim the cv doesn't support, or says it oke :=)
 
+#coda checa: flag letter nation if > 200 letras, number no in advertisementnation, 
 
 #-----10-----
 
 #-----11-----
+
+
+##NOTES:
+#SOMETHING IT STILL FAILS DOING SOMETIMES IS TRANSLATING INTO THE INTENDED LANGUAGE.

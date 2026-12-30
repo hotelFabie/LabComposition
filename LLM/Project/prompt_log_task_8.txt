@@ -1,16 +1,17 @@
 -----jordan_lee.txt cover letter:-----
+[Fecha de inicio del trabajo]
 
-Dear Hiring Manager at Orbit Games,
+Estimado/a Equipo de Orbit Games,
 
-I am excited to apply for the Desarrollador/a Python Junior position at Orbit Games, as it represents an opportunity to leverage my skills in Python, SQL, and data analysis to contribute to a dynamic team.
+Me dirijo a ustedes para expresar mi interés en el puesto de Desarrollador/a Python Junior en su empresa. Aunque no tengo experiencia directa en desarrollo de software, mi experiencia como gerente de tienda y mi formación en análisis de datos me permiten acreditar que puedo aprender y adaptarme rápidamente a este nuevo campo.
 
-With a solid foundation in Python, I have developed skills in data processing using pandas, which I believe would be a valuable asset to your team. Additionally, my experience with SQL has allowed me to analyze and present data insights, a skill that I am eager to apply in a professional setting. Furthermore, my proficiency in Git will enable me to efficiently manage code repositories and collaborate with team members.
+Mi experiencia en análisis de datos y uso de herramientas como SQL y Power BI me permite entender la importancia de la información y cómo puede ser utilizada para tomar decisiones informadas. Además, mi conocimiento básico de Python a través de cursos y proyectos personales me permite ver el potencial de este lenguaje en el desarrollo de aplicaciones.
 
-I am confident that my skills and passion for data analysis make me a strong candidate for this role. I am excited about the opportunity to join Orbit Games and contribute to the company's success.
+Me gustaría destacar que mi experiencia en el uso de Git, aunque no sea una habilidad que haya desarrollado, es algo que estoy dispuesto a aprender y mejorar. Además, mi dominio del inglés, que es mi lengua materna, me permite comunicarme de manera efectiva con equipos internacionales.
 
-Thank you for considering my application.
+Agradezco la oportunidad de considerar este puesto y me gustaría discutir cómo mis habilidades y experiencia pueden ser útiles para su equipo.
 
-Sincerely,
+Atentamente,
 Jordan Lee
 
 :::::
