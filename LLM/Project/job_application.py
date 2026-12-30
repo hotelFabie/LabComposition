@@ -274,13 +274,23 @@ Skills:
 
 jobs : dict[str, JobAd] = {}
 
-for filename in os.listdir("job_ads"):
-    if filename.endswith(".txt"):
-        with open(f'job_ads/{filename}') as file:
-            text = file.read()
+#MARKER: SWITCH BACK AFTER TESTING ONE IN ISOLATION.
+# for filename in os.listdir("job_ads"):
+#     if filename.endswith(".txt"):
+#         with open(f'job_ads/{filename}') as file:
+#             text = file.read()
 
-        job = extract_job(text, prompt_imp)
-        jobs[filename] = job
+#         job = extract_job(text, prompt_imp)
+#         jobs[filename] = job
+
+#MARKER: TESTING ONLY ONE.
+filename = os.listdir("job_ads")[0]
+with open(f'job_ads/{filename}') as file:
+    text = file.read()
+
+job = extract_job(text, prompt_imp)
+jobs[filename] = job
+#MARKER: DO NOT CHANGE ANYTHING BELOW
 
 print(find_inventions(jobs, ad_texts))
 
@@ -509,7 +519,7 @@ for filename in os.listdir("cvs"):
 
 #-----8-----
 
-def create_cover_letter(job_ad, cv_text, match_results):
+def create_cover_letter(job_ad, cv_text, match_results, feedback=""):
     
     #,,,,,
     
@@ -550,8 +560,14 @@ def create_cover_letter(job_ad, cv_text, match_results):
     - Never exaggarate applicant's skills.
     - Write no longer than 200 words.
     - Never translate into another language because it is mentioned in job advertisement.
-    """
 
+    FEEDBACK:
+    If there is feedback, use it to revise the cover letter by fixing the given problems.
+    
+    ###
+    {feedback}
+    ###
+    """
     #,,,,,
 
     user_prompt = f"""
@@ -622,8 +638,7 @@ def model_check(cover_letter : str, cv_text : str):
     Identify claims about experience, education, skills, qualifications.
     
     - If all found claims agree with the CV, answer only with: "OK".
-    
-    - If not, list every unsupported claim with a short explanation
+    - If not, list every unsupported claim with a short explanation.
     
     CV:
     ###
@@ -652,9 +667,8 @@ def code_check(cover_letter : str, cv_text : str, job_ad_text: str, companies : 
     
     cv_or_ad_text = cv_text + "\n " + job_ad_text
 
-    #incorrect number check
-    #wip: RegExの証明
-    found_numbers = re.findall(r"[+-]?\d+(?:\.\d+)?", cover_letter)
+    #basic RegEx formatting: https://stackoverflow.com/questions/4289331/how-to-extract-numbers-from-a-string-in-python
+    found_numbers = re.findall(r'\d+', cover_letter)
 
     for number in found_numbers:
         if number not in cv_or_ad_text:
@@ -675,44 +689,80 @@ def code_check(cover_letter : str, cv_text : str, job_ad_text: str, companies : 
 
 #----- -----
 
-#letter with status and reason.
-marked_letters : dict = {}
+#Letter with status and reason (feedback only for the prompt).
+marked_letters : list = []
 
 #Iteration through the available CVs.
-for filename in os.listdir("cvs"):
-    if filename.endswith(".txt"):
-        with open(f'cvs/{filename}') as file:
+for cv_filename in os.listdir("cvs"):
+    if cv_filename.endswith(".txt"):
+        with open(f'cvs/{cv_filename}') as file:
             cv_text = file.read()
 
     rankings = rank_jobs_to_cv(jobs, cv_text) 
     best_match = rankings[0] #Top 1
 
     #Specifying types, because this easily gets messy.
-    job_filename : str = jobs[best_match] #key = filename
-    job_ad : JobAd = jobs[filename]
-    job_ad_text : str = ad_texts[job_filename] #can get .company from here.
+    job_filename : str = best_match['filename'] #key = filename
     
+    job_ad : JobAd = jobs[job_filename]
+    job_ad_text : str = ad_texts[job_filename]
     
     match_results : dict = best_match['matches']
 
-    cover_letter = create_cover_letter(
-        job_ad, cv_text, match_results
-    )
-
-    print(f'{filename} cover letter:')
-    print(cover_letter)
-
     #-----9-----
-    companies = extract_companies(cover_letter)
+    #Attempting two times at best if it doesn't give a satisfactory answer on the first. 
+    #Feedback is for reiterating with the problems. Retry with the given feedback, otherwise what's the point of it? Hmm... Z.Z
+    status = "needs a human"
+    feedback = ""
+    
+    for attempt in range(2):
+        cover_letter = create_cover_letter(
+            job_ad, cv_text, match_results, feedback
+        )
 
-    model_check(cover_letter, cv_text)
-    code_check(cover_letter, cv_text, job_ad, companies)
+        print(f"ATTEMPT NO. {attempt + 1}")
+        print(f'{cv_filename} cover letter:')
+        print(cover_letter)
 
-    #marked_letters.append({
-    #"letter" : cover_letter,
-    #"status" : 
-    #"feedback" : 
-    #})
+        companies = extract_companies(cover_letter)
+
+        model_res = model_check(cover_letter, cv_text)
+        code_res = code_check(cover_letter, cv_text, job_ad_text, companies)
+
+        #Renaming for consistency.
+        #https://www.w3schools.com/python/python_lists_add.asp
+        problems_res = []
+        problems_res.extend(code_res)
+
+        if model_res != "OK":
+            problems_res.append(f"Claims not passing: {model_res}.")
+
+        #Two cases:
+        #(1): All good; move on.
+        #(2): It was fixed
+        if not problems_res:
+            if attempt == 0:
+                status = "OK"
+            else:
+                status = "fixed after retry"
+
+            #Clear the feedback if everything went successfully.
+            feedback = ""
+            break
+
+        #https://stackoverflow.com/questions/5618878/how-to-convert-list-to-string
+        feedback = '-\n'.join(problems_res)
+        
+    #Final mark.
+    marked_letters.append({
+        "cover_letter" : cover_letter,
+        "status" : status,
+        "feedback" : feedback
+    })
+
+#Proof of process:
+for letter in marked_letters:
+    print(f'{letter["status"]}\n{letter["feedback"]}')
 
 #-----10-----
 
