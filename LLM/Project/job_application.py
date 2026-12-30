@@ -18,8 +18,6 @@ MODEL = "llama3.2"
 
 path = Path(__file__).parent 
 
-#jobs : dict[str, JobAd] = {}
-
 #Job ad schema
 class JobAd(BaseModel):
     title : str
@@ -294,7 +292,7 @@ print(find_inventions(jobs, ad_texts))
 class Experience(BaseModel):
     role : str
     place : str
-    years: str #alt. start and end year with numerical datatype, or this as a list/tuple with two values.
+    years: str
 
 class Profile(BaseModel):
     name : str
@@ -382,6 +380,7 @@ class SkillMatch(BaseModel):
 class SkillMatches(BaseModel):
     matches : list[SkillMatch]
 
+#Excluded part of prompt:
 #    - Never include skills that are a plus, nice to have or advantageous.
 
 def match(job : JobAd, cv_text) -> list[SkillMatch]:
@@ -585,6 +584,67 @@ def create_cover_letter(job_ad, cv_text, match_results):
 
     return cover_letter_res.message.content
 
+#-----
+import re
+
+#----- ------
+
+def model_check(cover_letter, cv_text):
+    prompt = f"""
+    Check whether every claim in the cover letter actually exists in the CV.
+    
+    Identify claims about experience, education, skills, qualifications.
+    
+    - If all found claims agree with the CV, answer only with: "OK".
+    
+    - If not, list every unsupported claim with a short explanation
+    
+    CV:
+    ###
+    {cv_text}
+    ###
+
+    Cover letter:
+    ###
+    {cover_letter}
+    ###
+    """
+
+    response = ollama.chat(
+        model=MODEL,
+        messages=[
+            {"role" : "system", "content" : prompt}
+        ],
+        options={"temperature" : 0}
+    )
+
+    #Splitは必要か不要か？
+    return response.message.content
+
+def code_check(cover_letter : str, cv_text : str, job_ad : JobAd):
+    problems : list[str] = []
+
+    #incorrect number check
+    #wip: 証明
+    found_numbers = re.findall(r"[+-]?\d+(?:\.\d+)?", cover_letter)
+
+    for number in found_numbers:
+        if number not in cv_text:
+    #if ... :
+    #   problems.append(f"{number} not found in the CV (or job ad.)")
+
+    #length check
+    if len(cover_letter.split()) > 200:
+        problems.append("Letter is too long (over 200 words.)")
+
+    #company check
+    job_ad.company
+
+#----- -----
+
+#letter with status and reason.
+marked_letters : dict = {}
+
 #Iteration through the available CVs.
 for filename in os.listdir("cvs"):
     if filename.endswith(".txt"):
@@ -594,8 +654,12 @@ for filename in os.listdir("cvs"):
     rankings = rank_jobs_to_cv(jobs, cv_text) 
     best_match = rankings[0] #Top 1
 
-    job_ad = jobs[best_match['filename']]
-    match_results = best_match['matches']
+    #Specifying types, because this easily gets messy.
+    job_filename : str = jobs[best_match] #key = filename
+    job_ad : JobAd = jobs[filename]
+    job_ad_text : str = ad_texts[job_filename] #can get .company from here.
+    
+    match_results : dict = best_match['matches']
 
     cover_letter = create_cover_letter(
         job_ad, cv_text, match_results
@@ -604,11 +668,15 @@ for filename in os.listdir("cvs"):
     print(f'{filename} cover letter:')
     print(cover_letter)
 
+    #-----9-----
+    model_check(cover_letter, cv_text)
+    code_check(cover_letter, cv_text, job_ad)
 
-#-----9-----
-#modela checa, second prompt lists every claim the cv doesn't support, or says it oke :=)
-
-#coda checa: flag letter nation if > 200 letras, number no in advertisementnation, 
+    #marked_letters.append({
+    #"letter" : cover_letter,
+    #"status" : 
+    #"feedback" : 
+    #})
 
 #-----10-----
 

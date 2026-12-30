@@ -24,11 +24,10 @@ Dear Hiring Manager,
 
 I am excited to apply for the Junior Python Developer position at Greenleaf Logistics. With a strong foundation in Python, SQL, and Git, I am confident that I can contribute to your team's success.
 
-My experience in developing Python scripts for automating data processing, as well as my work with Flask and REST APIs, aligns well with the requirements of this role. Additionally, my proficiency in SQL and Git will enable me to efficiently manage and collaborate on projects.
+My experience in logistics has provided me with a unique understanding of the importance of efficient data processing and problem-solving under time pressure. As a Warehouse Team Leader at FastFreight, I successfully introduced a new scanning system, which improved team productivity. Additionally, my experience with Flask and REST APIs (requests) has allowed me to develop a booking system with a SQL database, deployed on Heroku.
 
-I am particularly drawn to this opportunity because it combines my passion for technology with my background in logistics. I am eager to apply my skills in a dynamic and fast-paced environment.
+I am particularly drawn to this role because it aligns with my passion for data analysis and automation. My experience with scikit-learn and pandas has equipped me with the skills to build predictive models and analyze data. I am excited about the opportunity to bring my skills and experience to Greenleaf Logistics and contribute to the company's success.
 
 Thank you for considering my application. I look forward to discussing my qualifications further.
 
 Sincerely,
-Sam Rivera
