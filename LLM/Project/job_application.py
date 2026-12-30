@@ -464,7 +464,7 @@ def get_match_score(matches : list[SkillMatch]) -> float:
     
     return nominator / denominator * 100 
 
-def rank_jobs_to_cv(jobs, cv_text):
+def rank_jobs_to_cv(jobs, cv_text) -> list[dict]:
     rankings = []
 
     for filename, job in jobs.items():
@@ -510,7 +510,6 @@ for filename in os.listdir("cvs"):
 
 #-----8-----
 
-#vi gör det till en funktion så kan vi lika gärna passera in allting.
 def create_cover_letter(job_ad, cv_text, match_results):
     
     #,,,,,
@@ -572,7 +571,7 @@ def create_cover_letter(job_ad, cv_text, match_results):
 
     #,,,,,
 
-    response = ollama.chat(
+    cover_letter_res = ollama.chat(
         model=MODEL,
         messages=[
             {"role" : "system", "content" : sys_prompt},
@@ -581,9 +580,27 @@ def create_cover_letter(job_ad, cv_text, match_results):
         options={"temperature" : 0}
     )
 
-    return response
+    return cover_letter_res.message.content
 
-#one and two.
+#Iteration through the available CVs.
+for filename in os.listdir("cvs"):
+    if filename.endswith(".txt"):
+        with open(f'cvs/{filename}') as file:
+            cv_text = file.read()
+
+    rankings = rank_jobs_to_cv(jobs, cv_text) 
+    best_match = rankings[0] #Top 1
+
+    job_ad = jobs[best_match['filename']]
+    match_results = best_match['matches']
+
+    cover_letter = create_cover_letter(
+        job_ad, cv_text, match_results
+    )
+
+    print(f'{filename} cover letter:')
+    print(cover_letter)
+
 
 #-----9-----
 

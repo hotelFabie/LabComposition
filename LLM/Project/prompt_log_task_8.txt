@@ -1,0 +1,33 @@
+-----jordan_lee.txt cover letter:-----
+
+Dear Hiring Manager at Orbit Games,
+
+I am excited to apply for the Desarrollador/a Python Junior position at Orbit Games, as it represents an opportunity to leverage my skills in Python, SQL, and data analysis to contribute to a dynamic team.
+
+With a solid foundation in Python, I have developed skills in data processing using pandas, which I believe would be a valuable asset to your team. Additionally, my experience with SQL has allowed me to analyze and present data insights, a skill that I am eager to apply in a professional setting. Furthermore, my proficiency in Git will enable me to efficiently manage code repositories and collaborate with team members.
+
+I am confident that my skills and passion for data analysis make me a strong candidate for this role. I am excited about the opportunity to join Orbit Games and contribute to the company's success.
+
+Thank you for considering my application.
+
+Sincerely,
+Jordan Lee
+
+:::::
+
+-----sam_rivera.txt cover letter:-----
+
+Here is a cover letter tailored to the provided job advertisement, CV, and skill match results:
+
+Dear Hiring Manager,
+
+I am excited to apply for the Junior Python Developer position at Greenleaf Logistics. With a strong foundation in Python, SQL, and Git, I am confident that I can contribute to your team's success.
+
+My experience in developing Python scripts for automating data processing, as well as my work with Flask and REST APIs, aligns well with the requirements of this role. Additionally, my proficiency in SQL and Git will enable me to efficiently manage and collaborate on projects.
+
+I am particularly drawn to this opportunity because it combines my passion for technology with my background in logistics. I am eager to apply my skills in a dynamic and fast-paced environment.
+
+Thank you for considering my application. I look forward to discussing my qualifications further.
+
+Sincerely,
+Sam Rivera
