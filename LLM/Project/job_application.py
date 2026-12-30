@@ -510,6 +510,80 @@ for filename in os.listdir("cvs"):
 
 #-----8-----
 
+#vi gör det till en funktion så kan vi lika gärna passera in allting.
+def create_cover_letter(job_ad, cv_text, match_results):
+    
+    #,,,,,
+    
+    sys_prompt = f"""
+    ROLE:
+    You are a professional cover letter writer.
+    You write with a friendly and professional tone.
+
+    
+    TASK:
+    Write a cover letter tailored to provided job advertisement, CV and skill match results.
+    
+
+    CONTEXT:
+    - Job advertisement: What applicant applies to. 
+    - CV: Information from applicant.
+    - Skill match results: How well applicant matches advertisement.
+
+    
+    FORMAT:
+    - Write a complete cover letter.
+    - Use at most 200 words.
+    - Write in same language as advertisement.
+    - Mention two or three matching skills with evidence.
+
+    EXAMPLES:
+    If matching skill is Python and CV says
+    "Developed Python scripts to automate data processing.",
+    write something like:
+    "My experience developing Python scripts for automating data processing would allow me to contribute to your team.".
+    
+
+    CONSTRAINTS:
+    - Use only facts from the CV.
+    - Never invent experience, education or numbers.
+    - Never exaggarate applicant's skills.
+    - Write no longer than 200 words.
+    """
+
+    #,,,,,
+
+    user_prompt = f"""
+    JOB AD: 
+    ###
+    {job_ad}
+    ###
+
+    CV: 
+    ###
+    {cv_text}
+    ###
+
+    MATCH RESULTS: 
+    ###
+    {match_results}
+    ###
+    """
+
+    #,,,,,
+
+    response = ollama.chat(
+        model=MODEL,
+        messages=[
+            {"role" : "system", "content" : sys_prompt},
+            {"role" : "user", "content" : user_prompt}
+        ],
+        options={"temperature" : 0}
+    )
+
+    return response
+
+#one and two.
 
 #-----9-----
 

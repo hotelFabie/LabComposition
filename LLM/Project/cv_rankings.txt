@@ -1,0 +1,40 @@
+[jordan_lee.txt]
+
+[1] 08_orbit_python_junior_es.txt : 0.75]
+Python: met
+SQL: met
+Git: not met
+inglés: met
+
+[2] 01_greenleaf_junior_python.txt : 0.667]
+Python: met
+SQL: met
+Git: not met
+
+[3] 10_riverbank_bi_developer.txt : 0.6]
+SQL: met
+data modelling: not met
+ETL: not met
+Power BI: met
+Python (pandas, basics): met
+
+-----
+
+[sam_rivera.txt]
+
+[1] 01_greenleaf_junior_python.txt : 1.0]
+Python: met
+SQL: met
+Git: met
+
+[2] 08_orbit_python_junior_es.txt : 1.0]
+Python: met
+SQL: met
+Git: met
+inglés: met
+
+[3] 04_bluepeak_ml_engineer.txt : 0.75]
+Python: met
+pandas: met
+scikit-learn: met
+model deployment: not met
