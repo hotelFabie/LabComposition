@@ -589,7 +589,33 @@ import re
 
 #----- ------
 
-def model_check(cover_letter, cv_text):
+#Really the only way we can check if the cover_letter contains any company names without manual extraction, and to be consistent with what we have,
+#is to prompt it. So unfortunately, this process is damn heavy.
+def extract_companies(cover_letter : str):
+    prompt = f"""
+    Extract all company and organisation names explicitly mentioned in given  cover letter.
+
+    - Only return a list of names.
+    - If no company names are mentioned, return an empty list.
+
+    Cover letter:
+    ###
+    {cover_letter}
+    ###
+    """
+
+    response = ollama.chat(
+        model=MODEL,
+        messages=[
+            {"role": "system", "content": prompt}
+        ],
+        options={"temperature": 0}
+    )
+
+    return response.message.content
+
+
+def model_check(cover_letter : str, cv_text : str):
     prompt = f"""
     Check whether every claim in the cover letter actually exists in the CV.
     
@@ -621,24 +647,31 @@ def model_check(cover_letter, cv_text):
     #Splitは必要か不要か？
     return response.message.content
 
-def code_check(cover_letter : str, cv_text : str, job_ad : JobAd):
+def code_check(cover_letter : str, cv_text : str, job_ad_text: str, companies : list[str]):
     problems : list[str] = []
+    
+    cv_or_ad_text = cv_text + "\n " + job_ad_text
 
     #incorrect number check
-    #wip: 証明
+    #wip: RegExの証明
     found_numbers = re.findall(r"[+-]?\d+(?:\.\d+)?", cover_letter)
 
     for number in found_numbers:
-        if number not in cv_text:
-    #if ... :
-    #   problems.append(f"{number} not found in the CV (or job ad.)")
+        if number not in cv_or_ad_text:
+            problems.append(
+               f"{number} not found in the CV or job ad."
+            )
 
     #length check
     if len(cover_letter.split()) > 200:
         problems.append("Letter is too long (over 200 words.)")
 
     #company check
-    job_ad.company
+    for company in companies:
+        if (company.lower() in cover_letter.lower()) and (company.lower() not in cv_or_ad_text.lower()):
+            problems.append(f"{company} not found in the CV or job ad.")
+
+    return problems
 
 #----- -----
 
@@ -659,6 +692,7 @@ for filename in os.listdir("cvs"):
     job_ad : JobAd = jobs[filename]
     job_ad_text : str = ad_texts[job_filename] #can get .company from here.
     
+    
     match_results : dict = best_match['matches']
 
     cover_letter = create_cover_letter(
@@ -669,8 +703,10 @@ for filename in os.listdir("cvs"):
     print(cover_letter)
 
     #-----9-----
+    companies = extract_companies(cover_letter)
+
     model_check(cover_letter, cv_text)
-    code_check(cover_letter, cv_text, job_ad)
+    code_check(cover_letter, cv_text, job_ad, companies)
 
     #marked_letters.append({
     #"letter" : cover_letter,
