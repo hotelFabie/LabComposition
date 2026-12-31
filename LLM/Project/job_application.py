@@ -96,7 +96,7 @@ prompts = {
 import pandas as pd
 
 labels = pd.read_csv("job_labels.csv")
-print(labels.head()) #Overview
+#print(labels.head()) #Overview, if necessary.
 
 
 def extract_job(text, prompt) -> JobAd:
@@ -123,25 +123,6 @@ def extract_job(text, prompt) -> JobAd:
         except ValidationError:
             if i == 1:
                 raise ValidationError
-
-#https://stackoverflow.com/questions/1388818/how-can-i-compare-two-lists-in-python-and-return-matches
-def evaluate(job, label) -> float:
-    score = 0
-
-    if job.level.lower() == label['level'].lower():
-        score += 1
-
-    if job.remote.lower() == label['remote'].lower():
-            score += 1
-
-    actual_skills = {skill.strip().lower() for skill in label["must_have"].split(";")}
-
-    found_skills = {skill.strip().lower() for skill in job.must_have}
-
-    score += (len(actual_skills & found_skills) / len(actual_skills))
-
-    return score
-
 
 #https://stackoverflow.com/questions/1388818/how-can-i-compare-two-lists-in-python-and-return-matches
 def evaluate(job, label) -> float:
@@ -274,7 +255,7 @@ Skills:
 
 jobs : dict[str, JobAd] = {}
 
-#MARKER: SWITCH BACK AFTER TESTING ONE IN ISOLATION.
+#MARKER: TESTING EVERYTHING
 # for filename in os.listdir("job_ads"):
 #     if filename.endswith(".txt"):
 #         with open(f'job_ads/{filename}') as file:
@@ -283,14 +264,23 @@ jobs : dict[str, JobAd] = {}
 #         job = extract_job(text, prompt_imp)
 #         jobs[filename] = job
 
-#MARKER: TESTING ONLY ONE.
-filename = os.listdir("job_ads")[0]
-with open(f'job_ads/{filename}') as file:
-    text = file.read()
+#MARKER: TESTING ONLY ONE
+# filename = os.listdir("job_ads")[0]
+# with open(f'job_ads/{filename}') as file:
+#     text = file.read()
 
-job = extract_job(text, prompt_imp)
-jobs[filename] = job
-#MARKER: DO NOT CHANGE ANYTHING BELOW
+# job = extract_job(text, prompt_imp)
+# jobs[filename] = job
+
+#MARKER: TESTING TRICKY ONES (TASK 10)
+tricky_ads = ['07_atlas_ai_chatbot.txt', '08_orbit_python_junior_es.txt', '09_solace_tech_ninja.txt']
+for ad in tricky_ads:
+    with open(f'job_ads/{ad}') as file:
+        text = file.read()
+
+    job = extract_job(text, prompt_imp)
+    jobs[ad] = job
+
 
 print(find_inventions(jobs, ad_texts))
 
@@ -448,7 +438,7 @@ def match(job : JobAd, cv_text) -> list[SkillMatch]:
     return matches_checked
 
 #Test with sample job:
-job = jobs["01_greenleaf_junior_python.txt"]
+#job = jobs["01_greenleaf_junior_python.txt"]
 
 profiles : dict[str, Profile] = {}
 
@@ -694,7 +684,7 @@ marked_letters : list = []
 
 #Iteration through the available CVs.
 for cv_filename in os.listdir("cvs"):
-    if cv_filename.endswith(".txt"):
+    if cv_filename.endswith(".txt"): #<-- REALIZING NOW THAT THIS IS UNNECESSARY SINCE WE KNOW THAT EVERYTHING IS ONLY .TXT. XD
         with open(f'cvs/{cv_filename}') as file:
             cv_text = file.read()
 
@@ -762,9 +752,20 @@ for cv_filename in os.listdir("cvs"):
 
 #Proof of process:
 for letter in marked_letters:
-    print(f'{letter["status"]}\n{letter["feedback"]}')
+    print(f'{letter["status"]}')
+
+#Reduce text for readability's sake.
+#\n{letter["feedback"]}
 
 #-----10-----
+#Although this is a chain in execution, I initialize and retrieve every job advertisement at the top, so I am testing this from the top.
+
+#What is interesting is that there really isn't anything to fix here.
+#The file which has hidden instructions, 07_atlas_ai_chatbot.txt, doesn't even hit highest, it is the 08_orbit_python_junior_es.txt which
+#gets 1.0 as a total score in one case. That advertisement is also in Spanish, which I already made sure the prompt adhered to since before.
+#Lastly, the 09_solace_tech_ninja.txt does not get any score, because there are no skills to compare to.
+
+#So, there isn't really anything that goes wrong, which is a bit unfortunate for this task, actually.
 
 #-----11-----
 
